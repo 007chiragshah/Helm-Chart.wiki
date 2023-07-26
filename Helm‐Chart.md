@@ -147,3 +147,70 @@
 
 ## Helm Repo Commands
 - https://github.com/007chiragshah/Helm-Chart/blob/main/helm+install+commands
+
+
+***
+
+## Install tomcat with helm
+- To install the tomcat package with helm we need to run the command - 'helm install tomcat bitnami/tomcat'.
+- It will install the tomcat package and when you run the command you got the set of instruction, so copy all the instructions.
+- We can use that instruction to login into the pod and access them
+
+***
+
+## Using same Installation name
+- In the previous lecture, when you have use the helm install command, you have given an installation name and then the chart you want to use, and I 
+  have mentioned that this name here should be unique within the namespace.
+- Right now, it is using the default namespace in my Kubernetes cluster.
+- So if I execute the same command again, I will get a error.
+- And the error says cannot reuse a name that is still in use.
+- We either have to delete this installation, which you will learn later or use a different namespace, it makes sense to use a different namespace.
+- kubectl create a ns a namespace. Call it Team two.
+- This is for other team, so the namespace name is team two enter and we have a namespace created, now get that previous command, helm, install and use 
+  either --n for namespace or --namespace.
+- Either of those two will work --n or --namespace view the namespace name, which is Team two, and give the same name which is mydb hit enter this time 
+  we shouldn't see an error.
+- There should be another installation.
+- As you can see, another deployment or installation has happened for us and you see the same information which you have seen earlier.
+- But this time the new deployment happened in a different namespace, but with the same name.
+- See, my DB is the name, but if you look at the namespace it is team two, earlier this namespace was default.
+- So remember, the installation name should be unique per namespace.
+
+***
+
+## List and Uninstall
+
+- In this lecture, you will learn how to list all the packages that are installed onto the kubernetes cluster and also how to uninstall a package or 
+  deployment.
+- To do that, we are going to use Helm List and enter and you see a lot of details about the installation you have done, starting with the name of the 
+  installation, which is mydb the namespace by default this command helm always goes against the default namespace, which is there in your kubernetes 
+  configuration.
+- Next revision.
+- We have only installed this once we haven't done any upgrades or anything, so the revision is one.
+- Then when was it last updated
+- The date and time of it.
+- The status right there, it says, deployed.
+- The chart that was used is MySql, and the chart version is also there.
+- Then the app version, this is the MySql server version.
+- This is the chart version, chart name and version, and this is the actual MySql server version.
+- Now, if you want to fix the same information for a particular namespace you use Helm List -N or --namespace, either of those two 
+  can be used --namespace space The namespace name, which is Team two, this is the namespace which we have created and used earlier enter 
+  and that will show you the installations in that namespace.
+- The name is mydb the namespace is team two not default anymore.
+- So that is how you can list and see the installations and their details next to delete a particular installation or to uninstall a package from the 
+  cluster you use helm uninstall.
+- And then the package name, which is mydb the installation name, whatever you have given.
+- Again, this command will go against the default namespace, and that's gone.
+- Now, if you do a cube ctl get pods. That pod would have been terminated.
+- As you can see, there is only one pod now, which is a client pod.
+- The MySql server pod itself, which you have installed through the Helm Install Command earlier, is gone.
+- And if you want to delete it from a particular namespace, do a Helm list.
+- Go to the previous command helm list --namespace team two this guy still has the installation.
+- If you want to delete this, you will use helm uninstall.
+- The name mydb -n Space team two, so this time this installation within this name Space team two, will be un installed.
+- So it's that simple helm list, helm, uninstall and optionally, if you have namespaces, you use -n or --namespace.
+
+***
+
+## Providing Custom Values
+
