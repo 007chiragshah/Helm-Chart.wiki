@@ -214,3 +214,42 @@
 
 ## Providing Custom Values
 
+- When we have install the MySql package earlier, we have use the default configuration which gave us a generated password.
+- In this lecture you will learn how to pass custom configuration
+- When we install packages using helm charts, we are going to set our own password instead of using the default generated password.
+- To do that, go kill your mini kube.
+- If it is up and running, clean it up.
+- We are going to start with a new cluster so you can do a mini kube delete that will delete the current cluster will start a fresh.
+- Once deleted mini kube start. That will take a few seconds.
+- Mini kube is up and running.
+- We have a kubernetes cluster, go to another command line and execute helm
+- Install my db is the name of the installation bitnami/mysql is the package space to pass a custom configuration.
+
+<img width="490" alt="helm 6" src="https://github.com/007chiragshah/Helm-Chart/assets/131476637/05d2d03e-9bfe-47ff-9a53-fd884512c2a4">
+
+- We use --set and the name of the configuration to set a password. auth.rootpassword.
+- This is the root password that will be set when this mysql server is installed. Test1234.
+- This is one way of passing in custom configuration, but this is not the recommended way.
+- The recommended way is to use a property file, which is a yaml file.
+- So instead of setting it using --set option, you will use --values option to play around on your machine to set one or two 
+  properties.
+- Set is okay, but the recommended approach is to use hyphen hyphen values and pass in a values.yaml.
+
+<img width="376" alt="helm 7" src="https://github.com/007chiragshah/Helm-Chart/assets/131476637/0be16e4c-f3b7-4e78-9364-39b879bc44e7">
+
+- So lets create this yaml file by going to your text editor.
+- Save it as values.yaml. That's the convention. For me.
+- I'm going to save it under my documents.
+- So on the command line it would have been auth.rootpassword But when it goes to the yaml file. This is how the structure is.
+- It will become a subfield or element.
+- So under auth we have another field called root password, auth colon.
+- Then give a tab space on the next line colon within double quotes
+- The password I want for the root user is test1234.
+- Once our my SQL Server pod is up and running, this is the password that will use from the client pod to connect to that my MySql.
+- Server as a root user save it, go to the directory wherever you have created it.
+- For me under my documents I have a helm folder within which I have values.yaml So copy that path on windows.
+
+<img width="495" alt="helm 8" src="https://github.com/007chiragshah/Helm-Chart/assets/131476637/0fd06250-a641-4cf1-8331-9179f16c6d74">
+
+- You can grab this from Explorer. Go to your command line --values /Path-to-file/values.yaml. So this is how you provide a custom configuration for a 
+  particular package.
