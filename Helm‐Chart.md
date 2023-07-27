@@ -253,3 +253,82 @@
 
 - You can grab this from Explorer. Go to your command line --values /Path-to-file/values.yaml. So this is how you provide a custom configuration for a 
   particular package.
+
+***
+
+## Helm Upgrade
+- In this lecture, we will learn how to upgrade an existing installation or release to do that, execute helm repo Update. This command will fetch the 
+  latest charts by going to the repository.
+- So what ever charts you have on your local, it will fetch the latest versions of those charts, and it will update the local cache with the changes if 
+  there are any in the remote repository hit enter.
+- It has connected to the remote repository, and it is fetching all that chart information from that if there are any updates.
+- And it has updated successfully now to update the MySql installation we have.
+- If you say Helm List, we have only one installation, which is my db.
+- The revision of it is one right now because we have only done installation. We haven't done any updates to update the MySql chart.
+- Execute Helm status mydb because when we have installed the mydb, it has given us various commands that you have tried out already at the end of it.
+- It also gives you the information that is required to update it. So copy that portion.
+- here is Helm Upgrade for updating this chart, as you can read from here.
+- Obtain the password as described on the administrator credentials section and said the root password.
+- So for upgrading a mysql chart, we always need to pass the root password.
+- That is the reason the helm upgrade command. Uses --set auth.rootPassword and then the root password, and if you want to update any other 
+  configuration, you are welcome to pass that configuration using --set or by using the values file.
+- But the root password is mandatory in case of my sql chart upgrade is not my sql installation upgradation.
+- This namespace is not required.
+- You can take that out. Go to the command line.
+- Clear this up, you can go back to the previous installation command that you would have used. keep going up all the way to the installation command.
+- See that guy helm install, which uses the values dot yaml instead of using hyphen hyphen set.
+- I'm going to use the values dot yaml, which already has the password instead of install this is upgrade.
+- So now when we execute this command, the upgrade command will try to use the latest charts that are available on our machine.
+- And also in addition, you can pass whatever configuration you want if you want to change the default configuration that you have used or any 
+  configuration that you have passed in the values dot yaml, you can update it so you can add more here.
+- You can add other MySql properties that are available for that chart, and all that information will be upgraded.
+- Helm at this point will update, and it will show you all that information that was shown to you during installation.
+- So that update is complete. How do you know? Here Up top, you can see the revision now is two its not one. Its says status is deployed.
+- Helm is intelligent enough to only push those changes to the Kubernetes cluster that are required if there are no updates to the chart version that 
+  we are using.
+- It won't send all the changes, so Helm will generate the Kubernetes templates.
+- It will compare them to the old templates that are already there, and only the changes that are required will be pushed to the Kubernetes cluster, 
+  saving us time and resources.
+- So in this case, if you have added any new configuration here, only those will be pushed and the chart has changed from the previous version Those 
+  changes will be pushed to the Kubernetes cluster, so that is how we do.
+- Now you execute helm status, my db, you will see the same status.
+- And if you see helm list, see that revision. It is two.
+- We have done one upgrade like that.
+- We can have any number of upgrades changing the configuration or changing the chart version itself by pulling the latest charts from the remote 
+  repository.
+- If you don't pass in any configuration, if you simply do upgrade like this without any configuration, then it will use the default configuration.
+- It won't use the configuration that was used during installation unless you provide it manually like this. Using --values or using --set or helm 
+  gives you another shortcut --reuse-values.
+- So helm stores and maintains the values during the installation on the server.
+- It will fetch those values and it will automatically use them for you during the upgrade.
+- So remember, if you do not provide any configuration, then helm will use the default configuration It won't use the configuration that you have used 
+  during installation.
+- If you want to use that, you either use --values or --set or --reuse-values.
+***
+
+## Release History
+- In this lecture, I'll briefly introduce you to how Helm maintains the release records as secrets in the kubernetes cluster, we'll come back to this 
+  topic in a section later on.
+- Execute, helm list or ls, ls is a shortcut for list, and we have only one installation, now execute. Kubectl get secrets and you can see there are 
+  two secrets for the MySql installation we have done through helm, and there are two more secrets for the same installation for each version.
+- There is a secret here when we first installed mySql package using helm.
+- This got created and then other secret got created when we upgraded the application. 
+- Every time we do a upgrade It will create a secret here, and this is nothing but a release record.
+- This secret record will have the entire information about that installation.
+- That is how helm maintains the record data will revisit this again when we learn about rollbacks in the next section.
+- For now, I wanted you to know how helm maintains the record data.
+- When you do a installation or when you do a upgrade, it will create a new secret in a kubernetes cluster.
+- And if you uninstall 'Helm uninstall mydb' not only the installation will be gone, but also all this version information will be deleted.
+- When we do a helm uninstall, if you want to retain this information for rollback etc, which you will learn in section later on, you can use a flag 
+  called --keep-history like this 'Helm uninstall mydb --keep-history'
+- Hisory in earlier versions of Helm Before 3.0, this was the default. But many users didn't want to keep the history.
+- So now the default is if you don't use --keep-history option.
+- If you simply do a helm, Uninstall mydb along with the installation uninstallation. This release information will also be gone.
+- Let me show you that helm uninstall mydb.
+- So there, if you do a 'helm ls' now, The installation is gone.
+- Not only that, if you execute kube ctl get secrets, we see only the default secrets. All that information is gone not only the MySql package details 
+  were installed, but also the release information is gone.
+
+***
+
+## 
