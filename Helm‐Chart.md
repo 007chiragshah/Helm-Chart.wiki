@@ -483,4 +483,25 @@
 
 ***
 ## Helm History
-- 
+- In this lecture, you will learn how to use the helm history command helm history will show us the history of the installations and upgrades.
+- That is the release history Helm history mydb Will show you that there are two versions one when we installed it, the second version was created when 
+  we updated it.
+- Let's do one more installation.
+- Helm install my web server Bitnami/Apache.
+- I want the Apache Web server to be installed on to the Kubernetes cluster that will do it.
+- It says revision one in it gives a lot of release notes that we can use to access that server.
+- Let's try to upgrade and see what happens.
+- Helm upgrade, and I'm going to provide an invalid value here, --set image.pullpolicy =test, so the image pull policy is a value 
+  that will be used by Kubernetes to decide on how it should pull the image from a repository like the Docker repository.
+- So here, instead of passing a valid value, which you will see what the valid values and I am passing invalid values in test hit enter and this upgrade 
+  will fail with a error
+- There we go it says upgrade failed.
+- What is the reason unsupported value, test supported values are always, if not present, never.
+- These are the valid values that we can pass for Image pull policy value.
+- Now, if you helm execute helm history, my web server, it will show you the history, not only the revisions, but also the error information, even when a 
+  upgrade or installation fails.
+- The version and history for it will be maintained. That's the beauty of helm history and helm versioning.
+- So this was the successful one but here the version got updated to two, but the upgrade never finished successfully clear it
+- If you execute a kubectl get secret.
+- You will see that there is a secret for version one. This was a successful one.
+- This is the failure in the next lecture when you learn rollbacks and You will see why this is important.
