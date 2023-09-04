@@ -505,3 +505,31 @@
 - If you execute a kubectl get secret.
 - You will see that there is a secret for version one. This was a successful one.
 - This is the failure in the next lecture when you learn rollbacks and You will see why this is important.
+
+***
+
+## Helm Rollback
+- In this lecture, you will learn how to roll back to a certain version to do that, execute helm history myweb-server.
+- It shows you that this version has failed.
+- Now we want to roll back to version one so that our cluster has valid Apache that can be used and it's in a good state. For that to happen.
+- You execute helm Rollback my webserver the installation that needs to be rolled back spaced, which version one is the version in this case, if we have 
+  six or seven versions, you mentioned whichever version you want your installation to roll back to hit enter roll back was successful.
+- execute Helm history my web server and you will see a new version now. See this version three.
+- So it would have use the templates from version one and it has done the installation again. But the version is now three and it says rolled back to 
+  one.
+- If you execute kubectl get secret kubectl like that kubectl get secret will see multiple version files here, version one version two where the failure 
+  occurred and version three when we did a roll back. That is how you can roll back.
+- I have already showed you in the previous section when you do a uninstall, if you say helm uninstall my-webserver if you do not include the --keep- 
+  history, then the entire history will be gone.
+- It will not be able to roll back or get the installations back.
+- So you will always if you want to roll back Even after uninstallation, you should include the --keep-history flag enter.
+- This will uninstall if you execute helm ls you won't see my web server here.
+- But if we execute helm history, my web server, you still see all the installations you can still execute.
+- Helm Roll Back Version three my webserver to version three, you will get this version of the Apache Web server on your cluster again. There we go.
+- Now, if you clear it up, if you say helm ls, helm ls you see my web server deployed to kubernetes.
+- That is how you can use the helm rollback command so always remember if you want to retain the history while uninstalling the application itself for 
+  the package itself you need to use --keep-history, otherwise the history will be gone.
+- Let me do the normal uninstallation without keeping the history.
+- Now, if I try to execute helm history, my web server, there is no more history.
+- It says release not found even if i execute 'kubectl get secret'.
+- All the secrets for the web server are gone.
