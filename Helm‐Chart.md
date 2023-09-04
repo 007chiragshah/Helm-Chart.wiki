@@ -533,3 +533,18 @@
 - Now, if I try to execute helm history, my web server, there is no more history.
 - It says release not found even if i execute 'kubectl get secret'.
 - All the secrets for the web server are gone.
+
+***
+
+## Create Namespace
+- To install a package within a namespace, I have told you that you will have to create the namespace first and then use the namespace in the 
+  installation command.
+- Helm install my web server Bitnami/Apache, then --namespace and provide the namespace you would have created, for example, my namespace instead of that 
+  you first create the namespace and then use it here, Helm gives you the option or a flag called --create-namespace.
+- This will automatically create this namespace for us, and this installation will happen for that namespace or under that namespace. --Create-Namespace 
+  is the option.
+- The installation this time will be done under that particular namespace if we execute helm ls. You can see that.
+- This is the default namespace, so you'll have to say Helm ls --namespace my-namespace and you will see the my web server under that namespace But there 
+  is no analogous to this for deletion.
+- There is no --delete namespace because we can't be sure who else is using the particular namespace that got created.
+- So we will not be able to automatically delete it by using a hyphen hyphen delete namespace when we do uninstallation.
