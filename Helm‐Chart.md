@@ -604,3 +604,27 @@
 - So in this lecture, you have learned how to use hyphen hyphen generate name, which will automatically generate a name for you based on the chart name 
   that we are using and a random number at the end Or you can provide a template like this within double quotes.
 - you have provided your own value - you have started using some templating functions like RandAlpha and also lower case function.
+
+***
+
+## Wait and Timeout
+- When we do a helm install, the helm install command considers the installation to be successful as soon as the manifest is received by the kubernetes 
+  API server it doesn't wait for the pods to be up and running if you want that to happen.
+- You can use the hyphen hyphen wait option when we use hyphen hyphen wait. It will wait.
+- Helm will wait for the services and deployments to be created, and also the pods should be up and running only then the installation is considered 
+  successful.
+- If not, the installation will be considered as a failure by default.
+- It will wait for five minutes, 300 seconds.
+- And if the installation doesn't complete, if the pods are not up and running within that five minutes, the installation will be marked as a failure.
+- If you want to change the timeout, you can use the hyphen hyphen timeout space.
+- Specify the time in minutes five m and 10s.
+- This is how we specify the timeout minutes and seconds.
+- It is important to understand that sometimes the image pull can take a long time, depending on the network bandwidth, etc. So a failure need not be a 
+  real problem in the Kubernetes cluster.
+- It could just be the resources and the network bandwidth.
+- So when you are using --wait in your CI CD pipelines, it is recommended that you give a long time out maybe 10 minutes or depending on how long you 
+  think your Cluster creation might take given the network, latencies, etc. you can use those many number of minutes.
+
+***
+
+## 
