@@ -574,84 +574,33 @@
 - Instead of that, we can ask Helm to choose a name for us 'helm install bitnami/Apache --generate-name', this option or flag will generate the name 
   automatically for us.
 - The installation will be successful and then you clear it up do a Helm list.
-
-You see the new installation right here.
-
-It says Apache and then a random number.
-
-So it derives the name of the release or installation by using the chart name, which is Apache and
-
-then hyphen a random number instead of that.
-
-If you want to control it a little bit, you can do that.
-
-You can provide a template, take the previous command, the installation command and at the end,
-
-when you use a generate hyphen name, you can also use hyphen hyphen name hyphen template.
-
-Here we are stepping into the template engine a little, which you will learn more in the next few sections
-
-within double quotes
-
-You can provide the template within this double quotes
-
-I want it to be called as web server.
-
-Or my web server hyphen use the expression syntax.
-
-This is the expression syntax in template ingo templating, and within those double braces we can use
-
-functions Rand Alpha A Capital Alpha.
-
-This will generate random alphabets for us.
-
-How many I want seven alphabets space.
-
-You can use the pipe symbol.
-
-Give the output of this to all lower.
-
-So this is another function.
-
-So we are using two functions here one function that will generate random alphabets how many
-
-Seven.
-
-And then we are piping the output of it, using the pipe symbol to another function called lower.
-
-Let's see the output of this hit enter.
-
-Once the installation completes, successfully clear it up.
-
-Helm ls Look at the name that got generated right here.
-
-My web server is the text I had in the template hyphen.
-
-This is the randomly generated alphanumeric value or just the alphabetical value, and it is all lowercase.
-
-That is how we have the template here.
-
-So if we try to use the uppercase, we will have some issues with Kubernetes.
-
-Let's change that to upper .
-
-Instead of lower upper will convert everything to uppercase hit enter.
-
-And we should see some issues there we go, kubernetes when it tries to create the secret names,
-
-etc. As you can see here for the version, it is trying to create a secret.
-
-But the secret name, which is derived from the release name, cannot be uppercase, kubernetes
-
-follows some conventions.
-
-So here it is saying these characters the randomly generated alphabets are uppercase and that is
-
-wrong.
-
-That is the reason we have used lowercase here for the naming.
-
-So in this lecture, you have learned how to use hyphen hyphen generate name, which will automatically generate
-
-a name for you based on the chart name that we are using and a random number at the end Or you can provide a template like this within double quotes.
+- You see the new installation right here.
+- It says Apache and then a random number.
+- So it derives the name of the release or installation by using the chart name, which is Apache and then hyphen a random number instead of that.
+- If you want to control it a little bit, you can do that.
+- You can provide a template, take the previous command, the installation command and at the end,
+- when you use a generate-name, you can also use --name-template.
+- Here we are stepping into the template engine a little, which you will learn more in the next few section within double quotes You can provide the 
+  template within this double quotes I want it to be called as web server. Or my web server hyphen use the expression syntax.
+- This is the expression syntax in template ingo templating, and within those double braces we can use functions Rand Alpha A Capital Alpha.
+- This will generate random alphabets for us.
+- How many I want seven alphabets space. You can use the pipe symbol. Give the output of this to all lower.
+- So this is another function.
+- So we are using two functions here one function that will generate random alphabets how many Seven.
+- Then we are piping the output of it, using the pipe symbol to another function called lower.
+- Let's see the output of this hit enter.
+- Once the installation completes, successfully clear it up.
+- 'Helm ls' Look at the name that got generated right here.
+- My web server is the text I had in the template hyphen This is the randomly generated alphanumeric value or just the alphabetical value, and it is all 
+  lowercase.
+- That is how we have the template here.
+- So if we try to use the uppercase, we will have some issues with Kubernetes.
+- Let's change that to upper Instead of lower upper will convert everything to uppercase hit enter.
+- And we should see some issues there we go, kubernetes when it tries to create the secret names, etc. As you can see here for the version, it is trying 
+  to create a secret.
+- But the secret name, which is derived from the release name, cannot be uppercase, kubernetes follows some conventions.
+- So here it is saying these characters the randomly generated alphabets are uppercase and that is wrong.
+- That is the reason we have used lowercase here for the naming.
+- So in this lecture, you have learned how to use hyphen hyphen generate name, which will automatically generate a name for you based on the chart name 
+  that we are using and a random number at the end Or you can provide a template like this within double quotes.
 - you have provided your own value - you have started using some templating functions like RandAlpha and also lower case function.
