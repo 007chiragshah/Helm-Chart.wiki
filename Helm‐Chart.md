@@ -627,4 +627,16 @@
 
 ***
 
-## 
+## Atomic Install
+- When we use the --wait option, if the installation is not complete if the pods are not up and running in the given time-out period, or if you use the 
+  default time-out within five minutes, then wait will mark the installation as a failure if you don't want that to happen.
+- If you want to go back to the successful previous release so that your cluster will be using the previous deployment, which was successful.
+- You can use the --atomic option.
+- So --atomic will automatically roll back to a previous successful release.
+- If the installation fails within the default time period when you use the --atomic automatically -- wait will be enabled.
+- You don't have to use it.
+- It will wait for five minutes by default if the pods are not up and running within five minutes.
+- Instead of marking the installation as a failure, it will roll back to the previous successful release.
+- If you want to control the timeout, you can use -time out and give it more time Seven minutes, whatever seconds.
+- That is how you provide the timeout, but --wait will be enabled by default when you use --atomic.
+- This is very helpful in CI CD pipelines, where you don't just want to leave it in a failure state, it can roll back to a previous successful release.
