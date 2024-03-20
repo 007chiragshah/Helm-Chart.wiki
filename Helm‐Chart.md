@@ -640,3 +640,7 @@
 - If you want to control the timeout, you can use -time out and give it more time Seven minutes, whatever seconds.
 - That is how you provide the timeout, but --wait will be enabled by default when you use --atomic.
 - This is very helpful in CI CD pipelines, where you don't just want to leave it in a failure state, it can roll back to a previous successful release.
+
+***
+
+## Forceful Upgrades
