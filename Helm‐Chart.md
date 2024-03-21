@@ -644,3 +644,10 @@
 ***
 
 ## Forceful Upgrades
+- In this lecture we will learn about some flags which we can use with helm upgrade.
+- When we do the helm upgrade kubernetes receive the requests to modify the existing objects.
+- It will restart the pods whose values got changed as it is not restarting all the pods all the time.
+- But if we have the requirement to restart the pod then we can use the '--force' flag, so it will forcefully start the pod.
+- As helm will not modify the pod, instead of modifying it will delete the deployment and then re-create the deployment, as a result kube will delete the   
+  old pods and create the new one.
+- So there will be the downtime so if you have such requirement then only use this option.
