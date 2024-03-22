@@ -651,3 +651,67 @@
 - As helm will not modify the pod, instead of modifying it will delete the deployment and then re-create the deployment, as a result kube will delete the   
   old pods and create the new one.
 - So there will be the downtime so if you have such requirement then only use this option.
+
+***
+
+# Create Charts
+
+## Create First Chart
+- To create the chart we need to use the 'helm create' command with the chart name - 'helm create firstchart'.
+- Generally helm using the nginx chart to create the our chart but we can use the different type of starter pack that helm give us on later section.
+- We can use the different charts but by default it will use the nginx chart.
+- So once you run the command then you can see that there is one folder got created with the name you have given to chart name.
+- Go into that folder you can see there are 2 yaml files  Charts and values and 2 folders charts and templates.
+  - Charts.yaml     -- It is the file where all the matadata are available about the charts.
+  - Chart Folder    -- Right now it is empty but if this charts is depends on any other charts to get its job done, then those charts will be pulled and 
+                       stored inside this charts folder. 
+  - Template folder -- It is the important folder. Here we have all the templates like that deployment.yaml, Ingress.yaml and Service.yaml that are used 
+                       to render the Kubernetes Manifest to package and deploy this project later on to Kubernetes cluster.
+  - Values.yaml     -- This guy contains all the values, the default values that should go into the template yaml files, which are under the templates 
+                       folder, we can override these values when we install a particular Package, or when we install a particular chart, you know how to 
+                       override them providing your own values file or by using the --set option or --values option.
+
+
+***
+
+## Install Chart
+- Now to install the chart you need to run the command 'helm install app_name chart_name'.
+- As we discussed it is running on nginx chart by default it will run the nginx on kubernetes pod.
+- once you run the command it will give you some information with notes and that notes are coming from the path 'chart_name/templates/NOTES.txt'.
+- This is the file using which this is being generated here, and there are certain templates in the file.
+- The helm template syntax is used there in the file.
+- These will be replaced by whatever values that are there in the values.yaml Or we can override the values here using our own values.yaml during 
+  installation or using --set command.
+- So dynamically, the values in this NOTES.txt as the installation happens and it finishes, Those values would be used here and will be replaced, and 
+  that output after that replacement is what you see after running the command.
+- Copy that notes, there are by default 4 commands when chart is installed and since this is the type of nginx chart the service type that is used is  
+  cluster IP.
+- We can verify this by checking the values.yaml and service.yaml file by default service type is cluster IP, we can change it to nodeport or ingress.
+- We will see that in later on, as of now it cluster IP so we can use it inside the cluster only and if we want to use it outside the cluster we need to
+  do the port forwarding this is what the instructions are given into the notes.
+- Run the commands and the access the URL.
+
+***
+
+## Chart.yaml
+- This file has main 3 element 1. apiVersion, 2. Name, and 3. Version, rest of the fields are optional.
+- This document is very self explainer as all element got explained with the comment below it.
+- The apiVersion decides the rest of document means what structure needs to be followed, rest of the elements are mandatory or optional element we are    
+  using that are determined by the apiVesion.
+- Helm 3.0 using the apiVesion 2 and in future if this apiVersion got changed then the mendatory and optional elements are also get changed.
+- The type can be application or library.
+- Typically, when we use a chart to deploy are to release or to install application, then this type will be application and it will have the templates 
+  folder, which will have the different templates that will be used to install our application on a kubernetes cluster. But this can also be library.
+- A library project will have reusable functions that can be used across charts. So when we define a chart as a library project, it will not have any 
+  templates and there will be no releases or installations done using that chart.
+- It simply is to define some reusable functions that can be used across other charts, other library charts or other application charts.
+- Next is the version, this is the version of the chart, it starts with 0.1.0.
+- You can change this to whatever you want if you want to. You can start from 1.0 as well, and they will bump it up.
+- The minor and major versions will be upgraded as you keep changing your chart when you make changes to values.yaml or when you make a change to 
+  Chart.yaml etc. 
+- You will be upgrading this version just like how you manage versions for your applications.
+- Then you have the app version.
+- This is the application that is being packaged through this chart.
+- This is the version of the application that is being packaged using this chart, so you can start with whatever application version you how currently, 
+  for every application, whether it is 1.0 or 1.9 or 4.something, depending on the version of your application, you will just mention that application
+  here.
