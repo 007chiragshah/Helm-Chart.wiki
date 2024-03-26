@@ -760,3 +760,37 @@
          ```
 - So these are all the optional fields, which if you see, don't be surprised and as I suggested please go through the comments that are there for most of 
   these elements to understand these in even more, at even more deeper level.
+
+***
+
+## Templates
+- Template folder is the heart of every helm chart.
+- It has the templates of yaml files using which the Kubernetes manifest will be generated and when those manifest are sent to kubernetes. It will create 
+  all the kubernetes resources for our application.
+- Now when we create the chart it will create the template folder and in that folder there are 4 yaml files are there so we will discuss on that.
+- All these files are responsible for generating the final manifest that will be sent to Kubernetes.
+  1. deployment.yaml:
+       - This file is looks like the deployment file which we use directly to create kubernetes deployment.
+          ![img1](https://github.com/007chiragshah/Helm-Chart/assets/131476637/3cc3c45f-559d-47d2-9c62-762fdace62f9)
+       - See this API version kind metadata. It has a name, labels, spec replicas, etc. But the key here it has placeholder see this templates.
+       - This is the Google Go templating syntax. An entire section is dedicated to this where you will master.
+  2. hpa.yaml:
+       - Again, this looks just like a file that we use to create horizontal pod auto scalar type of resource on Kubernetes, but it has conditional 
+         logic at top in file.
+       - You see if just like any other programming language, you will learn in detail and you will use conditional statements in the next section again. 
+  3. ingress.yaml:
+       - This ingress dot yaml is responsible for configuring ingress service type for our application.
+       - Again, it is conditionally turned on.
+       - As you can see up top here, it looks for a value in the values.yaml and If that is true, only then ingress will be enabled.
+  4. service.yaml:
+       - It looks just like a service yaml, but it has various place holders. So depending on the values you have in your values.yaml file, you can use
+         different service types for your application.
+       - You can configure different service types for your application.
+  5. serviceaccount.yaml:
+       - It creates the service account through which all the work is done for your application.
+- If you want, you can delete some of these templates.
+- These were generated when you created the chart, but if you think you are, project doesn't need a service account, you can just get rid of this yaml 
+  file.
+- If you think your project doesn't need a ingress configuration, get rid of that yaml file so you can freely delete, modify, add.
+- If you need some other type of resource here, pod.yaml file, etc. you can just add it here and automatically Helm will take that template, generate a 
+  manifest and send it to kubernetes, That's the beauty of Helm.
