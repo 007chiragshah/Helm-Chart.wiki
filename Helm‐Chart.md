@@ -748,3 +748,15 @@
            - http://www. bharaththippireddy.com
            - http://www. bharaththippireddy.com
          ```
+  - maintainers: 
+       - maintainers who are responsible for maintaining this chart. Again this is the list and it can be an individual name or a team name or a company 
+         name etc. And also we can provide an email with the name so if can be as follow
+         ```
+         maintainers:
+           - name: chirag
+             email: test@gmail.com
+           - name: TeamA
+             email: teamA@gmail.com
+         ```
+- So these are all the optional fields, which if you see, don't be surprised and as I suggested please go through the comments that are there for most of 
+  these elements to understand these in even more, at even more deeper level.
