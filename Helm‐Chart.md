@@ -699,19 +699,51 @@
 - The apiVersion decides the rest of document means what structure needs to be followed, rest of the elements are mandatory or optional element we are    
   using that are determined by the apiVesion.
 - Helm 3.0 using the apiVesion 2 and in future if this apiVersion got changed then the mendatory and optional elements are also get changed.
-- The type can be application or library.
-- Typically, when we use a chart to deploy are to release or to install application, then this type will be application and it will have the templates 
-  folder, which will have the different templates that will be used to install our application on a kubernetes cluster. But this can also be library.
-- A library project will have reusable functions that can be used across charts. So when we define a chart as a library project, it will not have any 
-  templates and there will be no releases or installations done using that chart.
-- It simply is to define some reusable functions that can be used across other charts, other library charts or other application charts.
-- Next is the version, this is the version of the chart, it starts with 0.1.0.
-- You can change this to whatever you want if you want to. You can start from 1.0 as well, and they will bump it up.
-- The minor and major versions will be upgraded as you keep changing your chart when you make changes to values.yaml or when you make a change to 
-  Chart.yaml etc. 
-- You will be upgrading this version just like how you manage versions for your applications.
-- Then you have the app version.
-- This is the application that is being packaged through this chart.
-- This is the version of the application that is being packaged using this chart, so you can start with whatever application version you how currently, 
-  for every application, whether it is 1.0 or 1.9 or 4.something, depending on the version of your application, you will just mention that application
-  here.
+- There are few element which you can know are as below:
+  - apiVersion: 
+       - The apiVersion decides the rest of document means what structure needs to be followed, rest of the elements are mandatory or optional element we 
+         are using that are determined by the apiVesion.
+  - type: 
+       - It can be application or library.
+       - Typically, when we use a chart to deploy are to release or to install application, then this type will be application and it will have the 
+         templates folder, which will have the different templates that will be used to install our application on a kubernetes cluster. But this can 
+         also be library.
+       - A library project will have reusable functions that can be used across charts. So when we define a chart as a library project, it will not have 
+         any templates and there will be no releases or installations done using that chart. It simply is to define some reusable functions that can be 
+         used across other charts, other library charts or other application charts.
+  - version:
+       - This is the version of the chart, it starts with 0.1.0. You can change this to whatever you want if you want to. You can start from 1.0 as well, 
+         and they will bump it up.
+       - The minor and major versions will be upgraded as you keep changing your chart when you make changes to values.yaml or when you make a change to 
+         Chart.yaml etc. You will be upgrading this version just like how you manage versions for your applications.
+  - app version.
+       - This is the application that is being packaged through this chart. This is the version of the application that is being packaged using this 
+         chart, so you can start with whatever application version you how currently, for every application, whether it is 1.0 or 1.9 or 4.something, 
+         depending on the version of your application, you will just mention that application here.
+- There are few more element that we can use with this yaml file are:
+  - icon: 
+       - Icon is the name of the element space provider JPEG or SVG url here. Tools like Kube apps will take this jpg and render it onto that UI.
+         this jpg should simply represent your project if you have an icon. You can point it to that icon on the internet.
+         ```
+         icon: http://www. bharaththippireddy.com/project.jpg
+         ```
+  - keywords: 
+       - keywords a list of keywords that explain what this project does. These are like tags. you can include any number of keywords. This is a yaml 
+         list.
+         ```
+         keywords:
+           - db project
+           - healthcare
+         ```
+  - home: 
+       - you can define the home URL, this will be the URL of your website.
+         ```
+         home: http://www. bharaththippireddy.com/
+         ```
+  - sources: This is a list of sources. Again, you can have as many number of sources as you want. Here, I'm using the same website. This can point to 
+             the url from which the source for your project can be downloaded.
+             ```
+             sources:
+               - http://www. bharaththippireddy.com
+               - http://www. bharaththippireddy.com
+             ```
