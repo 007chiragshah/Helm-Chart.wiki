@@ -740,10 +740,11 @@
          ```
          home: http://www. bharaththippireddy.com/
          ```
-  - sources: This is a list of sources. Again, you can have as many number of sources as you want. Here, I'm using the same website. This can point to 
-             the url from which the source for your project can be downloaded.
-             ```
-             sources:
-               - http://www. bharaththippireddy.com
-               - http://www. bharaththippireddy.com
-             ```
+  - sources: 
+       - This is a list of sources. Again, you can have as many number of sources as you want. Here, I'm using the same website. This can point to 
+         the url from which the source for your project can be downloaded.
+         ```
+         sources:
+           - http://www. bharaththippireddy.com
+           - http://www. bharaththippireddy.com
+         ```
