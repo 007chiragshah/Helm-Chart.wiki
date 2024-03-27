@@ -794,3 +794,37 @@
 - If you think your project doesn't need a ingress configuration, get rid of that yaml file so you can freely delete, modify, add.
 - If you need some other type of resource here, pod.yaml file, etc. you can just add it here and automatically Helm will take that template, generate a 
   manifest and send it to kubernetes, That's the beauty of Helm.
+
+***
+
+## _helpers.tpl file
+- Here .tpl stands for template.
+- It uses the underscore at the beginning so that it'll always come up top, when we sort the files in this directory. And as the name itself says it is, 
+  helpers file.
+- While all the other yaml files in this folder are used to generate Kubernetes manifest, which will eventually be used to create Kubernetes resources.
+- This .tpl will not generate any Kubernetes manifest, It will simply have some methods that will be used in all these files here.
+- So any template methods we want to reuse across these templates can be put into this template file.
+- You can see in that file the function there is a bunch of functions are defined.
+  ```
+  {{ -define "firstchart.name"}}
+  ```
+- define keyword is used to define the function in templating language (Google go templating syntax)
+   ![helpers](https://github.com/007chiragshah/Helm-Chart/assets/131476637/aec50c6c-f657-4400-ae2f-052a2862317b)
+- Within this function the logic and methods are defined and So within this, whatever it returns, will be used wherever we are invoking this function and 
+  to include this template method in our template files, go to the deployment.yaml under the metadata for name instead of hard coding a name It is using 
+  this first chart dot full name.
+  ![helpers_1](https://github.com/007chiragshah/Helm-Chart/assets/131476637/8beca2fd-3a31-477d-9e52-e5ca462c96bf)
+- It is invoking this method by using the include include is the other method in the templating syntax.
+- This is responsible for including this method defined in the helpers .tpl, and this '.' points to all the data that our template receives.
+- We will learn more about '.' when you work with Values.yaml in the next few lectures.
+- So this '.' is being passed as a parameter So there are two parameters they are given to this include the method to invoke and the data that should
+  be passed to that method.
+  ```
+  include - function
+  firstchart.fullname - parameter
+  . - includes all the method
+  ```
+- And similarly, under labels, you see, we include another method firstchart.labels, if you go to the .tpl, you can find that as well.
+- That's the method that is being invoked, this guy is responsible for returning labels following the kubernetes naming conventions for labels so you can 
+   even define your own templating methods once you learn the syntax here and you can reuse those methods across the yaml files.
+
