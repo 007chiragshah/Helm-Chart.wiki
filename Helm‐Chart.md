@@ -828,3 +828,12 @@
 - That's the method that is being invoked, this guy is responsible for returning labels following the kubernetes naming conventions for labels so you can 
    even define your own templating methods once you learn the syntax here and you can reuse those methods across the yaml files.
 
+***
+
+## Values.yaml
+- As you already know by name, will have the default values that will be used across the template files under the templates directory.
+- So the user need not provide all the values when he doesn't provide a value. These default values will be used and he can always override these 
+  defaults by providing --values, option view his own values.yaml, or by using the --set flag when he does a installation or release the first piece here 
+  is the replica count.
+- If you copy this replica count, go to the deployment.yaml , and search for replica, you see under spec.
+- This value determines the number of replicas that should be created.
