@@ -831,9 +831,76 @@
 ***
 
 ## Values.yaml
-- As you already know by name, will have the default values that will be used across the template files under the templates directory.
+- As you already know by now, will have the default values that will be used across the template files under the templates directory.
 - So the user need not provide all the values when he doesn't provide a value. These default values will be used and he can always override these 
-  defaults by providing --values, option view his own values.yaml, or by using the --set flag when he does a installation or release the first piece here 
-  is the replica count.
-- If you copy this replica count, go to the deployment.yaml , and search for replica, you see under spec.
-- This value determines the number of replicas that should be created.
+  defaults by providing --values, option view his own values.yaml, or by using the --set flag when he does a installation or release.
+- There are few element we will discuss are as below:
+  - replica count:
+      - If you copy this replica count, go to the deployment.yaml , and search for replica, you see under spec. This value determines the number of 
+         replicas that should be created.
+  - Image:
+      - It determines which image should be pulled to launch the containers within the pods.
+      - In this case, it is nginix, and it also has a pull policy which can be, if not present, always etc. if not present, meaning if the image is not 
+        already cached on the Kubernetes cluster but was never pulled only then go ahead Pull that image. If the cached image is already available, then 
+        go ahead and use it. If you use the always option, the image will be always pulled for us,
+  - tag:
+      - Here determines the tag that should be used when the image is being pulled.
+  - service account:
+      - It is enabled by default. As you can see, create is true say a service account will be created for this chart.
+        ![service_account](https://github.com/007chiragshah/Helm-Chart/assets/131476637/1a9c293f-5ec2-4137-9e23-b1327d316b3f)
+      - When we do a installation for every installation, there will be a service account that will be created. if you turn it to false that will not be 
+        created.   
+        ![service_account_1](https://github.com/007chiragshah/Helm-Chart/assets/131476637/035c784b-9970-40ac-a1e0-8cb6875c6cb3)
+      - You can go to the serviceaccount.yaml file under your templates. Here, see this flag up top (in image), Only if this property is enabled, it is 
+        true Only then a service account will be created that will become a part of the manifest. 
+- Keep scrolling down in values.yaml file, we have the pod annotations, pod security context, then the security context.
+- The beauty of values.yaml is It gives you a lot of default values which are commented out when a value is commented out it will not be used. You can 
+  always uncomment it and provide a value of you're own.  
+  - services:
+      - It determines how our pods are exposed out. By default, it uses cluster IP but You can use Nodeport very easily. You can change this to Nodeport, 
+        and you can also configure ingress if you want to configure ingress, You need to have a ingress controller up and running on your Kubernetes 
+        cluster.
+  - resources: 
+        ![resources](https://github.com/007chiragshah/Helm-Chart/assets/131476637/02d3ef43-68fd-4670-90e0-cc142db95abd)
+      - As you can see, there is a lot of documentation available and also the default values it is recommended, as you can see from the documentation 
+        here in above image.
+      - They recommend not to give default values because we never know in which environment the installation happens, how much capacity it has So it's 
+        better We leave this to the deployment team or the DevOps engineer to determine the CPU, the memory that is that should be allocated for our pods 
+        and resources.
+  - auto scaling:
+      -  It is by default disabled. You can always enable auto scaling, provided the minimum replicas, maximum replicas, target CPU utilization
+         and so on.
+  - Last and a little advanced is the node selector tolerations affinity, which are used by very few projects. But you can use these to pick the nodes in 
+    the Kubernetes cluster, where your pods can run. So if you have such a requirement, you can configure all that from those three sections.
+
+***
+
+## Helm Package:
+- In this lecture, you will learn how to package your chart so that it can be distributed or shared through repositories.
+- It can be used to install the software across environments, testing, staging production through our CI/CD pipelines as well.
+- We will learn how to share different versions of a chart using chart repos in a section later on.
+- To package a chart Execute the command 'Helm package chart_name', which is firstchart in our case.
+- after execution you can see that one zip folder is created with name 'chart_name-version.tgz' which is 'firstchart-0.1.0.tgz' in our case.
+- So this information name and version, it takes it from this chart.yaml from the metadata it uses the chart name that is there inside this chart.yaml.
+- So it tars this complete firstchart directory and then it uses the g zip utility to zip the directory.
+- helm Install Command can work with this packaged version  the targz zip it knows how to untar it, unzip it and do the installation for us and helm 
+  install, expects the naming convention like this to be followed. That is the 'chart_name-version'.
+- we can also pass additional flags here.
+- Helm Package First Chart You can use -dependencies-update, or The shortcut for this you can use -u.
+  ```
+  helm package firstchart --dependecies-update
+  or
+  helm package firstchart -u
+  ```
+- This will pull the latest dependencies, If this chart depends on other charts, it will pull the latest versions of all those charts puts them
+  under this charts folder before the packaging is done, and then the packaging will be done.
+- Those charts will become a part of the package and will be used during the installation.
+- Next, you can also use -d option if you don't want the chart to go into the current directory then If you want this package to go into a different you 
+  use -d or --destination and then provide the path where you want to copy that package to.
+  ```
+  helm package firstchart -d path_to_save
+  or
+  helm package firstchart --destination  path_to_save
+  ```
+- There are several other flags which you can read through.
+- Also, you'll be learning some flags that can be used for signing and securing the charts or the package in sections later on.
