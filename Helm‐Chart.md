@@ -904,3 +904,86 @@
   ```
 - There are several other flags which you can read through.
 - Also, you'll be learning some flags that can be used for signing and securing the charts or the package in sections later on.
+
+***
+
+## helm ignore
+- The .helmignore file is used to specify files you don't want to include in your helm chart.
+- If this file exists, the helm package command will ignore all the files that match the pattern specified in the .helmignore file while packaging your 
+  application.
+- This can help in avoiding unnecessary or sensitive files or directories from being added in your helm chart.
+- The .helmignore file supports Unix shell glob matching, relative path matching, and negation (prefixed with !). Only one pattern per line is 
+  considered.
+- Here is an example .helmignore file:
+```
+# comment
+
+# Match any file or path named .helmignore
+.helmignore
+
+# Match any file or path named .git
+.git
+
+# Match any text file
+*.txt
+
+# Match only directories named mydir
+mydir/
+
+# Match only text files in the top-level directory
+/*.txt
+
+# Match only the file foo.txt in the top-level directory
+/foo.txt
+
+# Match any file named ab.txt, ac.txt, or ad.txt
+a[b-d].txt
+
+# Match any file under subdir matching temp*
+*/temp*
+
+*/*/temp*
+temp?
+```
+- Some notable differences from .gitignore:
+  - The '**' syntax is not supported.
+  - The globbing library is Go's 'filepath.Match', not fnmatch(3)
+  - Trailing spaces are always ignored (there is no supported escape sequence)
+  - There is no support for '!' as a special leading sequence.
+  - It does not exclude itself by default, you have to add an explicit entry for .helmignore
+
+***
+
+## helm lint
+- Another useful Helm Command is the Helm Lint Command, the Helm Lint Command will scan through all the template files and the values.yaml files for our 
+  chart and it checks if there are any issues weather that there it is Syntactical issues are indentation issues in the yaml files to use it, use the 
+  command 'helm lint chart_name'. 
+```
+helm lint firstchart
+```
+- Execute the command and it says linting first chart and it uses three levels of details info, warning, and error.
+![helm lint](https://github.com/007chiragshah/Helm-Chart/assets/131476637/365c10ff-2abb-4978-993d-b3ab0405c2ea)
+- Here you can see this info in chart.yaml icon is recommended.
+- It's not an issue, It's not an error, It's not a warning, It's just a info.
+- If you have a icon, then it will look good on a UI tool, That's why it is recommending a Icon in our chart.yaml.
+- info and warning will return a zero  exit code so if helm is being used in your Jenkins or in any other process That process can see by running the 
+  helm lint and If it is a zero exit code, it is OK it is just info or warning But if it is an error, this Helm Lint will return a non-zero exit code so 
+  you can make a decision based on what the helm lint returns when you use Helm lint in other processes.
+- Now we will generate an error and will check this with 'helm lint' command.
+- Now to generate an error go to one of these template files and You can start with the deployment.yaml, take out one of the braces from the template 
+  syntax anywhere and save the file.
+- Now do the 'helm lint' again, and you will immediately see that it says there is an error.
+![helm_error](https://github.com/007chiragshah/Helm-Chart/assets/131476637/c133fd39-259a-4649-a315-9608854561a6)
+- This time it's not just info or warning, it's error, and it says error converting yaml to Json. So when it is trying to render it, there is a 
+  syntactical problem.
+- Now fix the issue and check the 'helm lint' again and this time i won't give any error.
+- Similarly, even if the indentation is wrong, for example, if we remove intendant space from deployment.yaml file and save the file.
+- Let's see what happens do that lint again and It says that is a issue with that. This time it is indentation. It gives you where exactly that issue is 
+  happening. So you go back fix that issue and execute the lint again. Now No more issues.
+- So you can use this to validate your template files, the syntax of the value.yaml, etc. With in your chart, this command can take multiple charts at a 
+  time so If you have second chart, you can give that as well and It will lint that chart too.
+- And also, if you have the tar dot g zip file, it can go against that zip version as well.
+
+***
+
+# Templates deep dive
