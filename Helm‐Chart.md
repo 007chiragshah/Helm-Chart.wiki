@@ -1006,9 +1006,41 @@ helm lint firstchart
 - So we have kept the space in our action and then save the file.
 - We use the command 'Helm Template First Chart', so we are not doing a install or upgrade, I just want to see how the output will be, how the manifest 
   will be generated.
-  ![helm action op](https://github.com/007chiragshah/Helm-Chart/assets/131476637/e37134ba-4a39-4e3f-a604-c9d56fd6214c)
+ ![helm action op](https://github.com/007chiragshah/Helm-Chart/assets/131476637/e37134ba-4a39-4e3f-a604-c9d56fd6214c)
 - Now see the output all the space is removed and That is the reason they have hyphen everywhere, wherever they are rendering something or using these
   actions, they will have this hyphen to remove unnecessary spaces, which can cause yaml indentation issues.
 - So simply remember, these action elements are where we define the dynamic logic within which will be using various other Helm templating, syntactical 
   elements and anything outside of these actions, as you can see, metadata, etc. will be rendered as it is in the output and that will be sent to 
   Kubernetes.
+
+***
+
+## Template information
+- When Helm renders a template, it passes all the information for the template as a single object represented by DOT '.'
+- If you open the deployment.yaml, hpa.yaml or ingres.yaml you will find this dot at the beginning and then values.
+![templates](https://github.com/007chiragshah/Helm-Chart/assets/131476637/5be05bf7-3026-4c1a-ae0c-85580627e8ac)
+- So this dot represents all the information that a template can use, and it has sub-objects like values. The sub object values contains all the 
+  information from values.yaml
+- So here in the deployment.yamlL under spec, you see a if statement does syntax of which you will learn in lectures later on, It is using 
+  '.values.autoscaling.enabled .
+- If you go to values.yaml and search for auto scaling, see that auto scaling as seen in below image.
+![values](https://github.com/007chiragshah/Helm-Chart/assets/131476637/2e996c5b-e43a-41bb-99af-ff414b31c78e)
+- It has a sub element called Enable. That is the value that is being used right here.
+- So the .values is a sub object values is the sub object of the '.' object and it has all the values from the values.yaml.
+- You can add your own custom values here as well.
+- Next, the DOT also has several other subjects, if you want to access the chat information in one of your templates, you can do that using the Dot.chart 
+  object.
+- for example, {{.Chart.name}} or {{Chart.version}} or {{Chart.appVersion}} etc.
+- Next is the .release object, so '.' Route Object has a sub object called Release, This will give us the release information when we run a release, 
+  whether it is the installation, whether it is an upgrade and so on.
+- So release you can use for example {{release.Name}} or {{release.Namespace}} or {{release.IsInstall}} or {{release.IsUpgrade}} to retrive the name or 
+  namespace can be retrieved Whether it is the installation or upgrade can be retrieved is install will tell us a boolean true or false.
+- If it is installed, you can make a decision or If it is upgrade, you can make another decision.
+- So is Upgrade tells you whether the release is upgrade, Then finally, you can also get the service. Save it.
+
+
+So here this is not a release because we are generating the template here when you do a real release,
+
+you will have the release name, whatever release name you give during the helmet installation upgrade
+
+that will be available for you, right?
