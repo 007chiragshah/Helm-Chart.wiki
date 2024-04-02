@@ -987,3 +987,28 @@ helm lint firstchart
 ***
 
 # Templates deep dive
+
+## Templates Action
+- One of the basic and most used Helm templating syntax or elements is actions, Actions start with two Curley brackets '{{' and also end with two Curley 
+  brackets '}}'.
+- Within these actions, we can use several other elements from the helm templating syntax, such as defining variables, using conditional logic 'if', 
+  using loops, invoking functions, and all of that just like any other programming language.
+- So in our template files, anything outside of these action elements, what you see here up top will be rendered as it is in the output.
+- This labels the spec, the replicas, etc. All these will be rendered as it is, but whatever you have inside these action elements, they will be 
+  evaluated dynamically.
+- So here you can write all the logic you want using the helm templating syntax, conditional statements, looping statements, variables, invoking 
+  functions, which will be learning in the next few lectures.
+  ![helm action](https://github.com/007chiragshah/Helm-Chart/assets/131476637/146618d0-39d4-475c-9bf6-67302bf291b0)
+- As you can see i have added one action below the kind with Curley brackets.
+- As you can see here, all these guys have a hyphen '-' at the beginning. Most of them have a hyphen.
+- This hyphen is to remove any trailing or leading white spaces. So, yaml is very strict when it comes to indentation so to avoid any errors, we use 
+  hyphen so that there are no unnecessary leading or trailing spaces.
+- So we have kept the space in our action and then save the file.
+- We use the command 'Helm Template First Chart', so we are not doing a install or upgrade, I just want to see how the output will be, how the manifest 
+  will be generated.
+  ![helm action op](https://github.com/007chiragshah/Helm-Chart/assets/131476637/e37134ba-4a39-4e3f-a604-c9d56fd6214c)
+- Now see the output all the space is removed and That is the reason they have hyphen everywhere, wherever they are rendering something or using these
+  actions, they will have this hyphen to remove unnecessary spaces, which can cause yaml indentation issues.
+- So simply remember, these action elements are where we define the dynamic logic within which will be using various other Helm templating, syntactical 
+  elements and anything outside of these actions, as you can see, metadata, etc. will be rendered as it is in the output and that will be sent to 
+  Kubernetes.
