@@ -1035,12 +1035,18 @@ helm lint firstchart
   whether it is the installation, whether it is an upgrade and so on.
 - So release you can use for example {{release.Name}} or {{release.Namespace}} or {{release.IsInstall}} or {{release.IsUpgrade}} to retrive the name or 
   namespace can be retrieved Whether it is the installation or upgrade can be retrieved is install will tell us a boolean true or false.
+  ![releae](https://github.com/007chiragshah/Helm-Chart/assets/131476637/9c087938-3f41-4ad2-998f-008b18d4dafc)
 - If it is installed, you can make a decision or If it is upgrade, you can make another decision.
-- So is Upgrade tells you whether the release is upgrade, Then finally, you can also get the service. Save it.
-
-
-So here this is not a release because we are generating the template here when you do a real release,
-
-you will have the release name, whatever release name you give during the helmet installation upgrade
-
-that will be available for you, right?
+- So is Upgrade tells you whether the release is upgrade, Then finally, you can also get the service and save the file.
+  ![release_op](https://github.com/007chiragshah/Helm-Chart/assets/131476637/17e64176-dc97-451e-a6b9-3efe209c584c)
+- Now again run the 'helm template' command with chart to check the output and we are getting all the details except release name as you can see in the 
+  above image, it is because we are generating the template here when you do a real release.
+- It considers the template as a installation that is the reason release.IsInstall is true. Release.IsUpgrade is false.
+- The last one is Template, you can get the information of the current template that is being rendered, it is as {{.Template.Name}} and 
+  {{.Template.BasePath}}.
+- Now save the file and re-run the 'helm template' command, And you see the information of the chart, which is the name, it has a complete path of the 
+  template 'firstchart/template/deployment.yaml' and If you want just the base path , you get just the base path, which is 'firstchart/template'.
+- So this is the foundation and very important.
+- Remember, Dot '.' represents a object that has the entire information that can be accessed in any of the templates. .Values is a sub object that points 
+  to values.yaml, .Chart points to Chart.yaml, .Release will give you the release information dynamically any installation or upgrades happening and 
+  .Template will give the information about the current template that is being rendered.
