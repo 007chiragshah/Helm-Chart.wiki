@@ -1050,3 +1050,93 @@ helm lint firstchart
 - Remember, Dot '.' represents a object that has the entire information that can be accessed in any of the templates. .Values is a sub object that points 
   to values.yaml, .Chart points to Chart.yaml, .Release will give you the release information dynamically any installation or upgrades happening and 
   .Template will give the information about the current template that is being rendered.
+
+***
+
+## Pipe lines (|)
+- Go to the Deployment.yaml go to the metadata section under labels, you will find this pipe symbol. Not only there you will find it in several places in 
+  the deployment.yml and other template files as well.
+  ![pipelines](https://github.com/007chiragshah/Helm-Chart/assets/131476637/80f993d0-41cf-41c1-8b59-3d51491f1642)
+- So this pipe or pipeline allows us to chain multiple expressions, commands or function calls.
+- The output of function on the left side of this pipe will be passed as an input to the function or expression on the right hand side.
+- If you are familiar with the Unix command line, You know what a pipe is. The output of one command is passed as input to the next command.
+- Now we add one action in our deployment file which is as below:
+  ```
+  {{.Values.my.custom.data | default "mycustomtest" | upper | quote}}
+  ```
+- Here we're taking the value from values.yaml file which we have added earlier and it's value is "test". 
+- Then we are using next function with '|' which is default and its available in templates with value "mycustomtest" so if helm did not find the value 
+  from values.yaml it will apply default function's value and then we are using next function which is "upper" is used to convert text in upper case and 
+  last is "quote" function to apply the quotes to the value.
+- Now save the file and re-run the "helm template" command and check the o/p it will print "TEST" as we have this value in values.yaml file and it's 
+  quoted and in upper case due to other functions which is "upper" and "quote".
+- Now you can check the same by removing the value from the values.yaml file and you will get the output as "MYCUSTOMTEST".
+
+***
+
+## Functions
+- Helm gives us various template functions that can be used to transform the data within our template.
+- You've already seen some functions like default upper , quote, etc..
+- If you scroll down in the deployment.yaml you will see various other functions like and nindent the n indents stands for new line indent, indentation 
+  is very important in YAML files.
+  ![function](https://github.com/007chiragshah/Helm-Chart/assets/131476637/1a81d87d-92fc-436c-b344-b6fbf9a5a774)
+- If the indentation is wrong, you will get errors when the templates are generated and when we do the installation.
+- So any n indent adds a new line and also adds as many number of spaces as we provide as an argument to this function.
+- In this case, this four is the argument we are passing to this n indent function. So it will add four spaces along with the new line when it renders 
+   what our data is being passed in through this pipe the output of whatever we have on the left will be given to this n indent function and it will add 
+   a new line and the required indentation of four spaces and here under match labels you see and indent again, Here we are adding six spaces along with 
+   that new line.
+- Next there is a function called 'toYaml' is used to covert the data into yaml, see when we get the data from the values file, chart file, etc. we get 
+  it as an object, so this 'toYaml' function convert current object to yaml and push it to o/p as yaml.
+- You will see various other functions as you visit various templates and learn if else conditions looping in the next few lectures.
+- To know all the functions that are available visit the site - 'https://helm.sh/docs/chart_template_guide/function_list/'.
+
+***
+
+## Use Conditional logic
+- Now  In this lecture, you will learn how to use conditional logic in the Helm template files.
+- To do that, go to the values.yaml and define element of your own, for example as below:
+  ```
+  my:
+    flag: true
+  ```
+- So the bullion fields in YAML carry values true or false, If you go to the service account section, in your values.yaml You will see that it has a 
+  field called create, which is true. Similarly, if you do a search and go to ingress section, you see enabled is false.
+- So on these values, we perform a conditional check in our template files, go to the deployment.yaml right after the second element, which is kind.
+  write the function as below:
+  ```
+  {{- if Values.my.flag }}
+  {{"Output of if" | nindent 4}}    --- Here you can write any statement or logic you want to run if the condition is satisfied
+  {{- end}}   ---To close the if statement
+  ```
+- This, if is very similar to many programming languages, where it will check if the given file value is true. If it is true value, or expression if it 
+  is true, then whatever we put in between, that will be a part of the output and the if ends with {{- end}}.
+- Now save the file and execute 'helm template firstchart', and you can see the output which we have and this is because the flag we kept true.
+- Now go into the values.yaml and change the flag from true to false and check the output it will not come.
+- We can also use the if-else block as per the other programing language, we write that block as below:
+    ```
+  {{- if Values.my.flag }}
+  {{"Output of if" | nindent 4}}    --- Here you can write any statement or logic you want to run if the condition is satisfied
+  {{- else}}
+  {{"Output of else" | nindent 4}}
+  {{- end}}   ---To close the if statement
+  ```
+- Now as we have already make the flag value false so when you execute the 'helm template firstchart' command it will print the output of the else block.
+- Let's see where if is used in deployment.yaml and check the purpose of using the if statement, first we can see that it is used to check with not '!'
+  ```
+  {{- if not .Values.autoscaling.enabled }}
+  replicas: ---- 
+  ```
+  operator, means if the autoscaling is not enabled in values.yaml file then the replicas count should be applied and if autoscaling is enabled then 
+  replicas count will not be applied and you can check in  hpa.yaml there is also mentioned at top if autoscaling is enabled then it will create the 
+  scaling.
+- There are other sections where if is used, in metrics section if is used to check the cpu utilization, in ingress section is used to check it is 
+  enabled or not etc.
+- Now there is one thing that we can use the more than one or two expression or values with if as you can see in the below image.
+  ![ifstatement](https://github.com/007chiragshah/Helm-Chart/assets/131476637/fc1ade7f-3e70-4234-b7f4-2d4f7f600cb2) 
+- Here we are using 'and' this should be true And also this entire thing in brackets should be true. Only then the if statement will evaluate to true.
+- And you can also use 'or' instead of 'and' by using the 'or'.
+
+***
+
+## Use With
