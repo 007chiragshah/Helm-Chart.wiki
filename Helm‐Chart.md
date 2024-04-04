@@ -1251,3 +1251,28 @@ helm lint firstchart
 ***
 
 ## Debugging the Templates
+- We are already aware of the dry-run and template command in helm, now we will see those commands in debug.
+- First we will run the command with the file as it is and commands are as below:
+  ```
+  helm template firstchart
+  helm install myapp firstchart --dry-run
+  ```
+- Both will give the output without any error.
+- Now remove one braces '}' from deployment.yaml file from anywhere and save the file and run both of the commands again and both will gives you an 
+  error which is as shown in the below image.
+  ![parse_error](https://github.com/007chiragshah/Helm-Chart/assets/131476637/77bd498a-db7d-4493-9cce-8704fcf31f6c)
+- Now we seen that both are giving the same error for the syntactical error with the info like what is missing and what is the line number, now remove 
+  one of the schema element from the document.yaml file like kind, apiVersion, spec etc and save the file.
+  ![schema_validation](https://github.com/007chiragshah/Helm-Chart/assets/131476637/42edbeb7-6558-4af6-afa3-5fa62eda2530)
+- As you can see in the above image that --dry-run giving us the error of validation and also saying that which schema element is missing while on the 
+  other hand template is not giving us the error and it is generating the manifest which don't have kind element in that.
+- That is the difference between a --dry-run and a template command the --dry-run will communicate with Kubernetes, and it knows how to validate the 
+  schema here.
+- From this we can conclude that the template is only do the syntactical error and not doing the schema validation and on the other hand --dry-run is 
+  useful for the syntactical error as well as for the schema validation.
+- So templates are good to see what kind of templates are generated and also syntactical issues. But remember, it doesn't do the validation against the 
+  kubernetes schema for different types of objects, not only deployment dot yaml, you can play around with ingress service yaml etc. 
+
+***
+
+## 
