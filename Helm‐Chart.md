@@ -1181,3 +1181,29 @@ helm lint firstchart
    values: []
   ```
 - Save the file and now run the command 'helm template firstchart' and you can see it will execute the 'else' statement.
+
+***
+
+## Define Varible
+- We can define the variable in yaml file with $Var_name as below with action
+  ```
+  {{ $myFLAG = true }}
+  or
+  {{ $myFLAG := .Values.my.flag }}
+  ```
+- You can use camel keys or Google Go uses the second letter in all capital. This is the convention Google Go uses when there are two words in a variable 
+  name to assign a value, you can assign it whatever value you want if it is Boolean you assign true or false and If you want to assign it string type, 
+  you can assign as "test".
+- Once you assign a particular type to a variable, that variable will become of that type, If you try to assign different values to this variable later 
+  on in the template, those will just be ignored, They will not be used and The initial value will be used.
+- Let mw explain you with an example, So initially we are assigning the Boolean type to the variable means true or false, then if we assign the string 
+  type then that will be ignored and it will use only boolean which was assigned initially.
+  ```
+  {{ $myFLAG = true }}
+  {{ $myFLAG = "test" }}
+
+  {{ $myFLAG }}
+
+  o/p = true
+  ```
+- So that is how you can define and use variables within your Helm template. You can pass these variables to functions, etc.
