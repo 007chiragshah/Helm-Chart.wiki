@@ -1231,4 +1231,23 @@ helm lint firstchart
 
 ***
 
-## 
+## Loop Dict Types
+- Range can be used to look through a dictionary of values as well.
+- So you can define a dictionary in values.yaml file and then use range to look through it Or if you look at other elements, for example, image it has a 
+  set of key value pairs so These can be looked at as a dictionary of values.
+- Now let's display all those values.
+- To do this go into the deployment.yaml file and we can use range for dictionary as below:
+  ```
+  {{- range $key, $value := .Values.Image }}
+    - {{$key}}: {{$value | quote}}
+  {{- end }}
+  ```
+- So for Dict we need to use two variables one for key and other for the value and then we are assigning the data from image element so key will be 
+  assigned to $key variable and values will be assigned to $value variable.
+- Then while printing the output you can see that we can use the other functions with value like quote, upper etc. and this block is closed with       
+  {{- end}}.
+- Now save the file and run the command 'helm template firstchart' to check the output.
+
+***
+
+## Debugging the Templates
