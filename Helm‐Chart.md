@@ -1275,4 +1275,61 @@ helm lint firstchart
 
 ***
 
-## 
+## helm get manifest
+- In this lecture we will learn about the command 'helm get manifest chart_name/installation_name'.
+- This command is useful to get the manifest which is used during the installation or upgradation.
+- So if the current configuration on the kubernetes cluster is changed by using kubectl command or any other way by using service mesh etc then this 
+  command is helpful for comparing both the file.
+- The manifest which used during the installation you will get by this command and it will give the manifest for all like, service, deployment etc. and 
+  current manifest you can get by using -o yaml with kubectl command and then you can able to compare both the file.
+
+***
+
+## _helpers.tpl again
+- This and the next lecture, we will revisit the helpers .tpl file.
+- .tpl stands for template because this file hosts several templates that can be used across our template files.
+![_helpers](https://github.com/007chiragshah/Helm-Chart/assets/131476637/d1de56c0-3392-48fe-b2e7-8ec65da81902)
+- The very first template that is defined here is 'firstchart.name' every template.
+- You see starts with a comment here in this action element. The /* and */ represents comment like in many other programming languages, and it explains 
+  what this template does.
+- A template is like a function in programming languages, We can reuse this code here across our template files, and it can be reused within this dot tpl
+  file as well and this comment explains what this does to a DevOps engineer or developer.
+- A template begins with the defined keyword within the action block, followed by the name of the template within this "", Whatever you see here is the 
+  name of the template firstchart.name.
+- from firstchart.name, the firstchart is the unique namespace and the name is the actual name of the template.
+- Why do we need a namespace?, Because so far, the charts we have been creating or application charts to deploy our applications to Kubernetes. But Helm 
+  also supports library charts, Those charts are not specific to any application and also We can reuse those charts across the charts for our 
+  applications.
+- In that case, we don't want multiple people naming these templates, giving their templates the same name, and then we having problems to use those 
+  templates in our application. For example, if a guy has a template called loadonDeployment. This is a template somebody has created and they have given 
+  it out as a library chart library.
+- Now we start using this template across our template files and another library also has used the same template name, and we are using both the 
+  libraries now in our template files, we don't want to have issues with using the same name, that is way the concept of namespace exists, name spaces 
+  are like name spaces in .net and packages in Java and modules in Python.
+- The uniquely identify a particular function so that we can reuse the same function name across modules, across packages, across projects and so on.
+  So namespace is important.
+- When we use Helm Library charts, they'll uniquely identify a particular template, and within this define and end blocks We define the entire logic
+  where you can write whatever logic you want.
+- In this case, it is simply defaulting to the chart name.
+- The firstchart.name will return the chart name if there is no value in the values.yaml file for this field called nameoverride.
+- If you provide a element called name over ride in the values dot yaml and provide a value that will be used. Otherwise, the chart name will be returned 
+  and rendered in the template.
+- The comments section will not be rendered in the template, only the logic you put here that will be rendered.
+- Next, The trunk function is invoked to truncate this name to 63 characters.
+![trunc](https://github.com/007chiragshah/Helm-Chart/assets/131476637/2726d698-9dbb-4ac8-86c2-5a0f43e40c80)
+- The reason you can read In the comment here, we truncated it to a 63 characters because some Kubernetes name fields are limited to 63 characters.
+- Now You can search for this firstchart.name within this template file, that template up top is being used in another template.
+![template_name](https://github.com/007chiragshah/Helm-Chart/assets/131476637/11c846b9-2d90-442f-963a-32faf9de7d0a)
+- See this In the firstchart.selectorLabels template the firstchart.name template is being invoked are used.
+- How do we use it, using the include function.
+- There are two ways to invoke the template is include and other is template but there is the difference is with template we cannot use the pipeline to 
+  use the other functions which we cab able to do with the include.
+- Select the firstchart.selectorLabels and search this in the deployment.yaml file and you can see it is used at serveral places spec section, template 
+  section etc.
+- So there are various templates that do the work for us, and they can be reused across the template files as required, and you can create your own 
+  templates as well, which you will see in the next lecture.
+
+***
+
+## Create own template
+- 
