@@ -1207,3 +1207,28 @@ helm lint firstchart
   o/p = true
   ```
 - So that is how you can define and use variables within your Helm template. You can pass these variables to functions, etc.
+
+***
+
+## Use Loops
+- In helm we are using the 'range' for loops as it will print the one value at a time from the list of values from values.yaml file.
+- Below is the syntax how the loop works:
+  ```
+  {{- range .Values.my.values }}
+    - {{. | upper | quote}}
+  {{- end }}
+  ```
+- Here you can see we have given the values list which we have written in values.yaml file so from that list it will print one at a time and also note 
+  that we are not using 'toYaml' function as it will print the one value at a time from the list instead of whole list.
+- Also the scope of the '.' we have used here is different it indicates the the current value of the object and we can use the different other function 
+  with that value with '|' as you see we have used 'upper' and 'quote'.
+- Now save the file and run the command 'helm template firstchart', you can see the output of this as below:
+  ```
+    - "UK"
+    - "INDIA"
+    - "RUSSIA"
+  ```
+
+***
+
+## 
