@@ -1332,4 +1332,25 @@ helm lint firstchart
 ***
 
 ## Create own template
-- 
+- In this lecture, you will learn how to define your own templates and use them to do that Go to the _helpers.tpl file copy any of the existing 
+  templates. Paste it right on top.
+- You can give it a comment. Whatever you want, you can say my custom template.
+  ```
+  {{/* My custom template */}}
+  {{- define firstchart.mytemplate -}}
+
+  {{- end }}
+  ```
+- This will be helpful for other DevOps engineers and developers.
+- A template definition starts with define and a namespace for the template, which is firstchart in this case, which makes it unique.
+- .name, I want to call it mytemplate so it will 'firstchart.mytemplate' and it ends with a end block within these two.
+- You can define your own custom logic in between 'define' and 'end'.
+- Our logic here is very simple will simply include a value from the values.file.
+
+Start with the hyphen space, dot values, dot my value, we are going to define this my value in the
+
+values dot yaml file.
+
+go all the way to the end of the values dot yaml file define my value.
+
+Colen test is the value.
