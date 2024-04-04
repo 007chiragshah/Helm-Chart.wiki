@@ -1140,3 +1140,44 @@ helm lint firstchart
 ***
 
 ## Use With
+- For this go into the depoyment.yaml file and define one new element with previous one which we done earlier as below:
+  ```
+  my:
+   flag: true
+   values:
+     - uk
+     - usa
+     - india
+     - russia
+  ```
+- Here till flag is already we have defined earlier and now we have added the values in list format.
+- Now go into the deployment file and add the action to use the 'with' block as below:
+  ```
+  {{- with .Values.my.values }}
+  {{- toYaml . | nindent 2 }}
+  {{- end }}
+  ```
+- So here you can see that the 'with' block is quite similar to if statement in terms of syntax as 'with' block is also closed with {{- end }}.
+- But here we have used the 'toYaml' function, it is because what the values we will get from '.Values.my.values' is as object so to convert it into yaml 
+  we have used this function.
+- Also take a note that the '.' we have used with 'toYaml' function and '.' which used before 'Values' both has the different scope of work, means the 
+  '.' we have used with '.Values' is indicates the root object means it has all the information from the values.yaml file and the '.' we have used with 
+  'toYaml' has the information of only current object which comes from the values which we defined as a list in the values.yaml file.
+- To make that '.' which is with 'toYaml' function as a root object we need to use the special symbol which is '$' with '.' which is as '$.'
+- Now save the file and run the 'helm template firstchart' command to check the manifest and you can see that it is printing the list which we have given 
+  into values.yaml file.
+- Now as we are using the 'else' statement with 'if' same we can use it with 'with' block and the syntax would be as below:
+  ```
+  {{- with .Values.my.values }}
+  {{- toYaml . | nindent 2 }}
+  {{- else }}
+  {{"Output of the else" | nindent 2 }}
+  {{- end }}  
+  ```
+- Now to check this first need to make list empty from the values.yaml file as below:
+  ```
+  my:
+   flag: true
+   values: []
+  ```
+- Save the file and now run the command 'helm template firstchart' and you can see it will execute the 'else' statement.
