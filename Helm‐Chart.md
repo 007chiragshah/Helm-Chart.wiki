@@ -1338,19 +1338,30 @@ helm lint firstchart
   ```
   {{/* My custom template */}}
   {{- define firstchart.mytemplate -}}
-
+  {{- .Values.myvalue}}
   {{- end }}
   ```
 - This will be helpful for other DevOps engineers and developers.
 - A template definition starts with define and a namespace for the template, which is firstchart in this case, which makes it unique.
-- .name, I want to call it mytemplate so it will 'firstchart.mytemplate' and it ends with a end block within these two.
+- .name, I want to call it mytemplate so it will 'firstchart.mytemplate' and it ends with a {{-end}} block within these two.
 - You can define your own custom logic in between 'define' and 'end'.
-- Our logic here is very simple will simply include a value from the values.file.
-
-Start with the hyphen space, dot values, dot my value, we are going to define this my value in the
-
-values dot yaml file.
-
-go all the way to the end of the values dot yaml file define my value.
-
-Colen test is the value.
+- Our logic here is very simple will simply include a value from the values.file, as defines in the above syntax.
+- Now we need to add the myvalue in the values.yaml file at the end as shown below
+  ```
+  myvalue: test
+  ```
+- Once it done go into the deployment.yaml file and need to add the action below kind element for this template as shown below 
+  ```
+  {{template "firstchart.mytemplate .}}
+  ```
+- Here you can use the include function too and the difference is already discussed, now save the file and run the command 'helm template firstchart'.
+- You can see we got the value "test" in output so our template is working as expected.
+- Now we can add the default value also in our logic in our custom template so if the value is not mentioned in the values.yaml it will print the default 
+  value, so for that syntax is as below:
+  ```
+  {{/* My custom template */}}
+  {{- define firstchart.mytemplate -}}
+  {{- default .Chart.name .Values.myvalue}}
+  {{- end }}
+  ```
+- Here '.Chart.name' is the default value we are using so you can also test this by removing the 'myvalue' from the value.yaml.
