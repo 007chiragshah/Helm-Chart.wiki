@@ -1355,6 +1355,7 @@ helm lint firstchart
   {{template "firstchart.mytemplate .}}
   ```
 - Here you can use the include function too and the difference is already discussed, now save the file and run the command 'helm template firstchart'.
+  ![template_op](https://github.com/007chiragshah/Helm-Chart/assets/131476637/268143cc-0880-4ad7-852e-bfe5dff308de)
 - You can see we got the value "test" in output so our template is working as expected.
 - Now we can add the default value also in our logic in our custom template so if the value is not mentioned in the values.yaml it will print the default 
   value, so for that syntax is as below:
@@ -1365,3 +1366,9 @@ helm lint firstchart
   {{- end }}
   ```
 - Here '.Chart.name' is the default value we are using so you can also test this by removing the 'myvalue' from the value.yaml.
+  ![template_op_default](https://github.com/007chiragshah/Helm-Chart/assets/131476637/0ef7eb82-437e-480a-aead-93e46bff54fc)
+
+***
+
+# Advanced Chart
+## Add Dependecies
