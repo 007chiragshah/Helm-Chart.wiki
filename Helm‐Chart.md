@@ -1396,3 +1396,10 @@ helm lint firstchart
        repository: "http://charts.bitnami.com/bitnami"
   ```
 - Here in repository if you have already added the repo so you can directly give the name or give the full URL as given.
+- That's it, Now save the file.
+- Run the command 'helm dependency update firstchart', it will install the dependency which we have mentioned in the chart.yaml file.
+- Once it done you can check into the chart folder there will tar file available for sql.
+- Now install the app with command 'helm install my-app firstchart' it will install our web-application.
+- Now if you run the command 'kubectl get pods' command then you can see along with the application sql also got installed and you can check the services 
+  too.
+- So we haven't installed sql manually but it got installed as we have added the dependency in the chart.yaml file.
