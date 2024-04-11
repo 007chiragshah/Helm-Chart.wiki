@@ -1260,10 +1260,14 @@ helm lint firstchart
 - Both will give the output without any error.
 - Now remove one braces '}' from deployment.yaml file from anywhere and save the file and run both of the commands again and both will gives you an 
   error which is as shown in the below image.
+
   ![parse_error](https://github.com/007chiragshah/Helm-Chart/assets/131476637/77bd498a-db7d-4493-9cce-8704fcf31f6c)
+
 - Now we seen that both are giving the same error for the syntactical error with the info like what is missing and what is the line number, now remove 
   one of the schema element from the document.yaml file like kind, apiVersion, spec etc and save the file.
+
   ![schema_validation](https://github.com/007chiragshah/Helm-Chart/assets/131476637/42edbeb7-6558-4af6-afa3-5fa62eda2530)
+
 - As you can see in the above image that --dry-run giving us the error of validation and also saying that which schema element is missing while on the 
   other hand template is not giving us the error and it is generating the manifest which don't have kind element in that.
 - That is the difference between a --dry-run and a template command the --dry-run will communicate with Kubernetes, and it knows how to validate the 
@@ -1288,7 +1292,9 @@ helm lint firstchart
 ## _helpers.tpl again
 - This and the next lecture, we will revisit the helpers .tpl file.
 - .tpl stands for template because this file hosts several templates that can be used across our template files.
-![_helpers](https://github.com/007chiragshah/Helm-Chart/assets/131476637/d1de56c0-3392-48fe-b2e7-8ec65da81902)
+
+  ![_helpers](https://github.com/007chiragshah/Helm-Chart/assets/131476637/d1de56c0-3392-48fe-b2e7-8ec65da81902)
+
 - The very first template that is defined here is 'firstchart.name' every template.
 - You see starts with a comment here in this action element. The /* and */ represents comment like in many other programming languages, and it explains 
   what this template does.
@@ -1316,10 +1322,14 @@ helm lint firstchart
   and rendered in the template.
 - The comments section will not be rendered in the template, only the logic you put here that will be rendered.
 - Next, The trunk function is invoked to truncate this name to 63 characters.
-![trunc](https://github.com/007chiragshah/Helm-Chart/assets/131476637/2726d698-9dbb-4ac8-86c2-5a0f43e40c80)
+
+  ![trunc](https://github.com/007chiragshah/Helm-Chart/assets/131476637/2726d698-9dbb-4ac8-86c2-5a0f43e40c80)
+
 - The reason you can read In the comment here, we truncated it to a 63 characters because some Kubernetes name fields are limited to 63 characters.
 - Now You can search for this firstchart.name within this template file, that template up top is being used in another template.
-![template_name](https://github.com/007chiragshah/Helm-Chart/assets/131476637/11c846b9-2d90-442f-963a-32faf9de7d0a)
+
+  ![template_name](https://github.com/007chiragshah/Helm-Chart/assets/131476637/11c846b9-2d90-442f-963a-32faf9de7d0a)
+
 - See this In the firstchart.selectorLabels template the firstchart.name template is being invoked are used.
 - How do we use it, using the include function.
 - There are two ways to invoke the template is include and other is template but there is the difference is with template we cannot use the pipeline to 
@@ -1355,7 +1365,9 @@ helm lint firstchart
   {{template "firstchart.mytemplate .}}
   ```
 - Here you can use the include function too and the difference is already discussed, now save the file and run the command 'helm template firstchart'.
+  
   ![template_op](https://github.com/007chiragshah/Helm-Chart/assets/131476637/268143cc-0880-4ad7-852e-bfe5dff308de)
+
 - You can see we got the value "test" in output so our template is working as expected.
 - Now we can add the default value also in our logic in our custom template so if the value is not mentioned in the values.yaml it will print the default 
   value, so for that syntax is as below:
@@ -1366,9 +1378,21 @@ helm lint firstchart
   {{- end }}
   ```
 - Here '.Chart.name' is the default value we are using so you can also test this by removing the 'myvalue' from the value.yaml.
+  
   ![template_op_default](https://github.com/007chiragshah/Helm-Chart/assets/131476637/0ef7eb82-437e-480a-aead-93e46bff54fc)
 
 ***
 
 # Advanced Chart
 ## Add Dependecies
+- In Helm if we have dependency to other chart for example mysql so manual first we need to install that mysql and then we can install our web app.
+- So in Helm we can add the dependency to our chart and it will be also get packaged in our package, then while installing our web application helm will 
+  install both 'mysql' and our 'webapp'.
+- Now to add the dependency go to the chart.yaml file and add the dependency as below:
+  ```
+  dependencies:
+     - name: mysql
+       version: "8.8.6"
+       repository: "http://charts.bitnami.com/bitnami"
+  ```
+- Here in repository if you have already added the repo so you can directly give the name or give the full URL as given.
