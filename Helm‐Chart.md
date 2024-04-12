@@ -1403,3 +1403,34 @@ helm lint firstchart
 - Now if you run the command 'kubectl get pods' command then you can see along with the application sql also got installed and you can check the services 
   too.
 - So we haven't installed sql manually but it got installed as we have added the dependency in the chart.yaml file.
+
+***
+
+## Using Version Range
+- Here we have mentioned the exact version of our dependency but helm is giving the facility to give the range in the version.
+- We can use the different operators like >, <, =, >=, <=, and. or to give the range for the version, see some examples below
+```
+version: "> 8.8.6"
+version: ">= 8.8.6 and <= 9.0.0"
+```
+- The range can be use when we are confident that the newer/higher version will be supported to our application so we can put the range so in the future 
+  installation it will install the newer or latest version.
+- There are 2 special symbols which is '^' and '~', which we can use for version for shortcut, as you can see in below table
+
+  - ^ charact:
+ 
+     ![syntax_table](https://github.com/007chiragshah/Helm-Chart/assets/131476637/3f08f83c-ff6d-4ab0-9d53-624d91fce039)
+
+         1. ^1.3.4: If the first digit is greater than zero, It will go with the major versions, the max range here is 1.3.4 and it will check the range 
+                    between 1.3.4 to 2.0.0 and latest will be pulled.
+         2. ^1.3.x: if you used the place holder like x it will work like the next major version is 1.3.0 and it will search between range 1.3.0 to 2.0.0
+         3. ^2.x  : it you use the 2.x then it will treat the same and search the range >2.0.0 to <3.
+         4. ^0.2.4: if the first digit is less then 1 then it will work with the minor version and here current major minor version is 0.2.4 so it will 
+                    search the range between 0.2.4 to next major minor version which is 0.3.0
+         5. ^0    : If you specified the 0 then it will be search the range >0.0.0 to next major version 1.0.0
+  - ~ Tilde:
+      - Tilde symbol is always works with the minor version. it is used for patching if there are minor versions being released as the patching happens.
+
+      ![Screenshot 2024-04-12 124730](https://github.com/007chiragshah/Helm-Chart/assets/131476637/1455fcfb-7a4d-46cd-8d01-e92e89e86670)
+
+         1. ~1.3.4: 
