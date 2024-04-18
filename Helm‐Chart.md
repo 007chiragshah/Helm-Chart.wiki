@@ -1433,4 +1433,61 @@ version: ">= 8.8.6 and <= 9.0.0"
 
       ![Screenshot 2024-04-12 124730](https://github.com/007chiragshah/Helm-Chart/assets/131476637/1455fcfb-7a4d-46cd-8d01-e92e89e86670)
 
-         1. ~1.3.4: 
+         1. ~1.3.4: It will not go for the next major version but it will go max minor version which is 1.4.0
+         2. ~2    : If you give only without any minor version it will go for the next major version which is 3.
+         3. ~2.3  : If you provide minor version then it will go for the next minor version which is 2.4
+
+- Also, when you do the helm update dependency, this is when helm will pull the dependency. Based on the version You provide in your version file or 
+  chart.yaml file.
+- Helm also generates a lock file for you, This is similar to any other packaging manager like Node and npm etc.
+- If you check the lock file you will see the exact version here which helm pulled off from the given range and it will be latest version.
+- chart.lock file will be used across the environment for example if you run this file on the test environment it will pulled the exact version which is 
+  mentioned in the chart.lock file.
+
+***
+
+## Using Repo name
+- When we define a dependency, we provide the repository url as follows instead of this, as I have already mentioned, we can also use the name of the 
+  repository you have added using Helm Repo Command here.
+```
+  dependencies:
+     - name: mysql
+       version: "8.8.6"
+       repository: "@bitnami"
+```
+- For that, you will have to use @ whatever name you have given to the repository, bitnami in this case.
+- This will be resolved to that url but it is recommended that we use the url's because across environments will have to have this bitnami named 
+  repository added locally using helm. If not, that will fail.
+- So if we have this, url. This will work on any environment, even if we don't do a helm repo add.
+
+***
+
+## Use Dependencies Conditionally
+- Since we define a chart dependency and we have the dependent chart under the charts folder, it will be used every time an installation or upgrade off 
+  our chart is done, and that chart also will be installed on the Kubernetes cluster. But if you want that to happen on a condition which you can pass 
+  from the values.yaml
+- It's so simple just open the values.yaml file and go at the end and add the lines as below
+```
+mysql:
+  enable: false
+```
+- Now save the file and go the chart.yaml file where we have added the dependency, now update that as below 
+```
+  dependencies:
+     - name: mysql
+       version: "8.8.6"
+       repository: "@bitnami"
+       dependency: mysql.enable
+```
+- When you define the dependency, you can add another property called condition. This condition will be checked and the value for this is mysql,enable. 
+  This is the flag that will be automatically read from this values.yaml.
+- Now go to the command line and uninstall the firstchart we have installed and then run the command again 'helm install myapp firstchart', it will 
+  install the application and when you check the command 'kubectl get pods' you can see only app is installed but mysql is not installed it is because we 
+  have kept mysql.enable flag false.
+- You can repeat the process by making that flag true and check the installation again.
+- That is how you can conditionally enable charts based on a value you define in the values.yaml and using the condition element under your dependency.
+
+***
+
+## Use multiple conditional Dependecies
+- 
