@@ -1469,7 +1469,7 @@ version: ">= 8.8.6 and <= 9.0.0"
 - It's so simple just open the values.yaml file and go at the end and add the lines as below
 ```
 mysql:
-  enable: false
+  enabled: false
 ```
 - Now save the file and go the chart.yaml file where we have added the dependency, now update that as below 
 ```
@@ -1477,7 +1477,7 @@ mysql:
      - name: mysql
        version: "8.8.6"
        repository: "@bitnami"
-       dependency: mysql.enable
+       dependency: mysql.enabled
 ```
 - When you define the dependency, you can add another property called condition. This condition will be checked and the value for this is mysql,enable. 
   This is the flag that will be automatically read from this values.yaml.
@@ -1490,4 +1490,49 @@ mysql:
 ***
 
 ## Use multiple conditional Dependecies
-- 
+- Charts can have multiple dependencies, for example, here along with Mysql this chart can have another dependency like Apache.
+- Let's say this chart depends on Apache.
+- Now, to conditionally install this Apache, we'll have to go to the values.yaml define a flag of its own.
+```
+dependencies:
+   - name: mysql
+     version: "8.8.6"
+     repository: "http://charts.bitnami.com/bitnami"
+     dependency: mysql.enable
+   - name: apache
+     version: "8.8.6"
+     repository: "http://charts.bitnami.com/bitnami"
+     dependency: apache.enable
+```
+- Then I go to the chart.yaml and here we can update as below
+```
+mysql:
+  enabled: false
+apache:
+  enabled: false
+```
+- It is No big deal, but we'll have to repeat the same properties to control the conditional installation and upgradation across the dependencies.
+- Instead of having Mysql enabled and Apache Enabled will have something called tags.
+```
+tags:
+  enabled: false
+```
+- Now go to the chart.yaml file andd update the dependency as below
+```
+dependencies:
+   - name: mysql
+     version: "8.8.6"
+     repository: "http://charts.bitnami.com/bitnami"
+     tags:
+       - enabled
+```
+- Here we have used only 1 dependency but this tags can be used for any number of dependencies.
+- So you define a value called tags colen enabled, which is false.
+- Then in your dependencies in the chart.yaml, you add a new element called tags that will automatically use the value called enabled what ever value is 
+  assigned here that will be used and tags is a special element, the value of which will determine whether this dependency should be included or not.
+- Now verify this by installing the app and then check the pods you can see that mysql pod is not installed and same test the vice versa by making tags 
+  value true in values.yaml
+
+***
+
+## 
