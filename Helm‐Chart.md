@@ -1535,4 +1535,35 @@ dependencies:
 
 ***
 
-## 
+## Pass values to Dependencies
+- When you installed any app the values for that will be the default values which are coming from the values.yaml file.
+- for example, Go to the command line and execute 'kubectl get svc' and you see that the service type for Mysql dependency that we have is cluster IP.
+- That is because when we define a dependency within a chart, all the default values that come in the values.yaml for that chart will be used.
+- If you want to override those values, you can easily do that from your own chart.
+- Go to the values.yaml off your first chart.
+- At the end, you define a new element or block called MySql, This is the name of the chart, which we have defined under dependencies.
+```
+mysql:
+ auth:
+   rootPassword: test1234
+```
+- So MySql, what ever values should go to this chart will become the sub elements of it.
+- I want to use my own custom root password test1234 instead of the default password that is generated.
+- So this is how we define it as shown in above syntax.
+- You have done this earlier, but now we are doing it from another chart instead of creating our own values.yaml.
+- From our chart, we are controlling the values are we are passing values to a dependent chart.
+- So these values will override whatever values that are present in the values.yaml of the Mysql chart that is downloaded here.
+- So inside this, there is a values dot yaml. We are overriding one of those properties.
+- I also want to use Nodeport instead of cluster IP. So to do that we need to update the syntax as below
+```
+mysql:
+ auth:
+   rootPassword: test1234
+ primary:
+   service:
+     type: NodePort
+     nodePort: 38775 
+```
+- Save the file and now go to the command line uninstall the installed chart and then install it again.
+- Then check the service again with 'kubectl get svc'
+- Now you can see that the values are overided with the custom value which we have assigned in the values.yaml file.
