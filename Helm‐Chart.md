@@ -1566,4 +1566,9 @@ mysql:
 ```
 - Save the file and now go to the command line uninstall the installed chart and then install it again.
 - Then check the service again with 'kubectl get svc'
-- Now you can see that the values are overided with the custom value which we have assigned in the values.yaml file.
+- Now you can see that the values are overrides with the custom value which we have assigned in the values.yaml file.
+
+***
+
+## Read Value from Child Charts
+- 
