@@ -1571,4 +1571,43 @@ mysql:
 ***
 
 ## Read Value from Child Charts
-- 
+- we will learn how to import the values from the child chart to the parent chart.
+- There are two ways to do it, but we will be using the same element in the dependency.
+- We'll use the 'import-values' element to import the values that are exposed by the child chart in the parent chart.
+```
+dependencies:
+   - name: mysql
+     version: "8.8.6"
+     repository: "http://charts.bitnami.com/bitnami"
+     tags:
+       - enabled
+     import-values:
+       - service
+```
+- Under these import values how you use it will change slightly because there are two ways to import, One is explicit export and import.
+- The Child chart can explicitly expose out some value so that the parent charts can use them.
+- MySql that we are using as a dependency does not export out any explicit values, So just for demonstration, this is how it will look like in the child 
+  chart which ever chart, you are adding as a dependency that charts default values.yaml file will have a property or a conflict called export.
+- This is a root level element. It can be added anywhere in the value.yaml.
+- Under export file, the chart can expose out whatever configuration it wants, you can see below example
+```
+expose:
+  service:
+     port: 8080
+```
+- Now any chart using this chart as a dependency, let's assume that the MySql chart has a section called export with the service element With this port 
+  number, as a child element.
+- Then we can directly use them under these import values element. You just say, What do you want to import under import-values element in Chart.yaml 
+  file service
+- So like you can see aboe, you can import any number of configurations from the childs values.yaml file provided they use this export element and 
+  explicitly expose out the properties so you don't have to do anything else. You just use it like this automatically.
+- This configuration here will be available in your values.yaml file and you can use it in your Deployment files, in your ingress files All your 
+  templates can then use these properties as if they were they in your own charts Values.yaml so you can go to your deployment file, for example.
+  Here I can add the action element of the template element as below
+```
+{{Values.service.type
+```
+- Helm will make sure that it will be available from the child chart.
+- It will pull this value and then it will include it in the values.yaml of the parent chart Provided you use that import-values this is the explicit way 
+  of doing it in the next lecture.
+- I will show you the implicit way and then you can see even if mysql does not export out some properties, how we can pull them and use them.
