@@ -1611,3 +1611,33 @@ expose:
 - It will pull this value and then it will include it in the values.yaml of the parent chart Provided you use that import-values this is the explicit way 
   of doing it in the next lecture.
 - I will show you the implicit way and then you can see even if mysql does not export out some properties, how we can pull them and use them.
+
+***
+
+## Use Value not exposed
+- Now what if we want to access the values of child which is not explicitly exposed then how can we do it.
+- Go to the chart dot yaml. The import values is still the element we want to use under the dependency.
+- Instead of using the element name, Here we will use two elements as shown below
+```
+     import-values:
+       - child: primary.service
+         parent: mysqlService
+```
+- It will import the value from 'https://github.com/bitnami/charts/blob/main/bitnami/mysql/values.yaml', here service is under primary so we have used 
+  primary.service and it will import the values and then we have used the parent to exposed that value.
+- So this is how you import and use values from the child chart, even when they are not explicitly exported out.
+- These will be available in the current chart or the parent Chart values.yaml automatically under this element MySql service.
+- If you go to deployment here, dot values will automatically have a child element called my sql service thanks to helm.
+
+  ![mysqlservice](https://github.com/007chiragshah/Helm-Chart/assets/131476637/a8bfbe15-c02a-4fbd-87df-53eecd189fab)
+
+- You can access any of these child elements type, port annotations, etc. will be available. will show you type.
+```
+  {{Values.mysqlservice.type
+```
+- Now save the file and run the command 'helm install myapp firstchart' and then check the output for deployment, it will show you the type 'clusterIP'.
+
+***
+
+## Hooks
+- 
