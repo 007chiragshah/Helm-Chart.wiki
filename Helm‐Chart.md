@@ -1640,4 +1640,107 @@ expose:
 ***
 
 ## Hooks
+- In this and the next lecture, we will learn what Helm hooks are and use them.
+- If you want to take some special action during the helm release process, then you create a hook. Example, you can store some data into the database, 
+  you can back up your database, etc. During the release process, a hook is just like any other template file under the Charts Templates folder.
+- Here there is a hookpod.yaml which will be created in the next lecture.
+- It will look just like any other template file, and you can create any type of Kubernetes resource within this template file as well.
+- The difference is that you are hook will be marked with these annotations.
+```
+annotation:
+  "helm.sh/hook": pre-install
+  "helm.sh/hook-weight": "1"
+```
+- As soon as Helm sees these annotations under the metadata of whatever type of resource you have in the template file. It will treat them as hooks.
+- They will not be used when the installation happens, but you can configure when these hooks should be created.
+- You have several values you can pass in here.
+- As you can see here, I'm using preinstalled meaning before the installation is done, using all the other templates in the Charts Templates folder.
+- This hook will be run so you can launch whatever container you want here, and then you can execute whatever commands you want inside it and also, you 
+  can create different types of resources, not just pods.
+- You can create other deployments, service accounts, etc. using hooks.
+- You can configure the hooks for different lifecycle phases, not just pre-installed.
+```
+pre-install
+post-install
+pre-delete
+post-delete
+pre-upgrade
+post-upgrade
+pre-rollback
+post-rollback
+test
+before-hook-creation
+hook-succeeded
+hook-failed
+```
+- Here are all the values that can be passed in pre installation, meaning your hook will be run before the installation post installation, meaning your 
+  hook will be used after the installation is complete.
+- pre delete before your uninstallation happens, post delete before or after the uninstallation of your release happens.
+- pre upgrade, as the name itself says before upgrade post upgrade after an upgrade, pre-roll back if you configure a hook as pre rollback before a 
+  rollback happens during installation.
+- It will be used and post rolled back, the hook will be used after the Roll back and finally, we have a test hook as well, which you will see when you 
+  learn about tests later on in this section.
+- Also, we can configure when this hook should be executed, the hook priority.
+```
+"helm.sh/hook-weight": "1"
+```
+- If we have multiple hooks, you can provide a number here, It can be negative number zero or positive number.
+- And the hooks will be ordered in ascending order of the weight you provide here.
+- This is called hook weight, and there is also a third property which you will configure, which is the deletion policy when this hook should be cleaned 
+  up, the resource that is created as a part of this hook, then should it be cleaned up.
+- There are three values for it before the hook creation that is before this hook is created.
+- If an old instance of this hook exists on the cluster that will be deleted. This is the default value.
+- If you don't pass any value here for deletion policy, then you have a hook succeeded as soon as the resource here in this hook is created and it is 
+  done with this job, that hook will be deleted.
+- And finally, Hook failed. If the hook fails for some reason, then the hook will be deleted if you configure this value as the deletion policy.
+
+***
+
+## Create and Use Hook
+- Need to use below template for creation of simple pod resource.
+- You can directly put this file under template directory under firstchart.
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "firstchart.fullname" . }}-pre-install"
+  annotations:
+    "helm.sh/hook": pre-install
+    "helm.sh/hook-weight": "1"
+spec:
+  containers:
+    - name: pre-install
+      image: busybox
+      imagePullPolicy: IfNotPresent
+      command: ['sh', '-c', 'echo Pod is Running']
+  restartPolicy: OnFailure
+```
+- So this hook will create a resource of type pod We can create any type resources through a hook.
+- Metadata has a name which is dynamically derived from the chart name, and then I have appended a string called -pre-install.
+- And then this name of the part can be anything I'm calling it. As the -pre-install at the end, because we're going to use a pre-install hook for this 
+  demo under the specs section, it has Container's the name of it again is pre-installed.
+- The name of the container can be anything.
+- The image we are using is BusyBox. It has a imagepullpolicy, if not present Only then will this BusyBox image from the central repo and the command 
+  that should be executed when this pod is up and running.
+- And finally, a restart policy for this pod now to make this resource a hook.
+- Go to the metadata section, add annotations section under that within double chords.
+```
+"helm.sh/hook": Pre-install
+"helm.sh/hook-weight": "1"
+```
+- It is or when this hook should be executed in the lifecycle, Pre-install.
+- I want this hook to be a pre-installed hook before the installation happens.
+- This hook should be executed and this resource will be created. Whatever we specify here will be executed.
+- The other types of hooks, values that we can provide are, we can have post install, which will happen after the installation, the hook will be 
+  executed.
+- Similarly, for deletion or an installation, we have pre and post for upgrade.
+- We have pre and post all of our rollback and test we can how multiple values here as well.
+- If I want to use the same resource as a pre or post rollback cook. You are welcome to use that if you have such a requirement.
+```
+"helm.sh/hook": Pre-install,Post-Rollback
+```
+- You can use that so the same resource will be created during post rollback if rollback happens.
+- In this case, I just want it to be a pre install hook.
+- Other hook is we can use is weight to decide the priority, This can take a value which can be negative, zero or positive.
+- By default, it is zero. So within double codes, I'm providing a value of 1.
 - 
