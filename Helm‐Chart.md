@@ -1743,4 +1743,4 @@ spec:
 - In this case, I just want it to be a pre install hook.
 - Other hook is we can use is weight to decide the priority, This can take a value which can be negative, zero or positive.
 - By default, it is zero. So within double codes, I'm providing a value of 1.
-- 
+- So when there are multiple hooks, these values will be used in ascending order.
