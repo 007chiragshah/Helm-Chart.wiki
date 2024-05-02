@@ -1815,3 +1815,15 @@ spec:
   Values.service.port
 - so If the connection is successful, if this command here double digit returns zero value, that means the release has gone through successfully.
 - The service.yaml, the deployment,yaml or and all those have done their job successfully on the Kubernetes cluster.
+- If this command here returns a non-zero exit code, if it fails, for some reason, that means the
+- test is unsuccessful and it will return a non-zero result our error code.
+
+If we are using this test as a part of our continuous integration tools like Jenkins, we can take action
+
+depending on the return value from here.
+
+If it is a non-zero return value, then we can abort the installation or we can take the appropriate
+
+action.
+
+If it is a zero return value, that means that it's successful and the release has gone through successfully.
