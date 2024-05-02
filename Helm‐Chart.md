@@ -1780,4 +1780,18 @@ spec:
 
 ***
 
-## 
+## Test Introduction
+- In this lecture, I will show you how to test your charts.
+- To do that, go to the first chart folder, Go to the Templates Test folder when you have created your chart.
+- The command helm create also has generated a test yaml for you.
+- Open this testconnection.yaml in your text editor, This is a resource of type pod so This template creates the resource of type pod , but if you look 
+  at the annotations, it is a hook bind it to which phase test phase.
+- As you have learned already, the helm hooks are run depending on the phase we configure, pre-install, post, install, etc. The last option is test.
+- So this guy will be enabled and used only when we run the helm test command helm test the application name.
+- When we want to test a particular release, only then this hook will be enabled and used.
+- What will happen when this hook is enabled? It will create a pod of type
+- The container image that is used is BusyBox. The name can be anything here.
+- The name is wget by default. What does it do when the pod is up a command called wget is used?
+- So this is the test logic here to test our release.
+- In this case, it's the indigence chart that is getting installed.
+- So this test class simply executes Ah, this test hook simply executes a W get command, which will connect to the service.
