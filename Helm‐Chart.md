@@ -1794,4 +1794,24 @@ spec:
 - The name is wget by default. What does it do when the pod is up a command called wget is used?
 - So this is the test logic here to test our release.
 - In this case, it's the indigence chart that is getting installed.
-- So this test class simply executes Ah, this test hook simply executes a W get command, which will connect to the service.
+- So this test class simply executes Ah, this test hook simply executes a wget command, which will connect to the service.
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "firstchart.fullname" . }}-test-connection"
+  annotations:
+    "helm.sh/hook": test
+spec:
+  containers:
+    - name: wget
+      image: busybox
+      command: ['wget']
+      args: ['{{ include "firstchart.fullname" .}}:{{ .Values.service.port }}']
+  restartPolicy: Never
+```
+- The arguments being passed here are the firstchart.fullname, which is nothing but the service name if you open up the service.yaml under templates, twe 
+  have kept the service name as 'firstchart.fullname' so connect to that service and the port number were does the port numbe come from 
+  Values.service.port
+- so If the connection is successful, if this command here double digit returns zero value, that means the release has gone through successfully.
+- The service.yaml, the deployment,yaml or and all those have done their job successfully on the Kubernetes cluster.
