@@ -1744,3 +1744,40 @@ spec:
 - Other hook is we can use is weight to decide the priority, This can take a value which can be negative, zero or positive.
 - By default, it is zero. So within double codes, I'm providing a value of 1.
 - So when there are multiple hooks, these values will be used in ascending order.
+- Based on these values, we provide the weight we provide with this information.
+- Let's see hook in action, Go to the command line, delete the existing installation.
+- Now install my first app to the installation and automatically when you do this installation, using our Chart Helm will look at thi template under the 
+  template directly.
+- When it scans that it sees these annotations, It sees these special elements here, and it knows that this resource should be used as a hook and we
+  have provide it when this hook should be executed Pre install and this the weight off the hook.
+- Run the command, The installation is successful, clear it up, Now execute 'kubectl get pods' and you see three pods this time, not just the mysql pod 
+  and our application pod, see this pre-install pod.
+- So this preinstalled pod got created as a part of our hook here, so you can create any kind of resources, write whatever logic you want, pre 
+  installation, post installation, etc.
+- That is how the hooks are used so copy this property or element based it one more time.
+- We have one more element that can be used, Hook-delete-hyphen policy. By default, the value for it is this guy before-hook-creation, meaning if there 
+  already is a hook from the previous execution, then then that hook will be deleted before the hook is executed again.
+- So that's the default value before hook creation is the default value. If you don't provide any value to the hook delete policy, but there are two more 
+  values we can use. If you use Hook succeeded, then the hook will be deleted as soon as the hook is executed successfully.
+- Let's see it in action, Go to the command line and delete the execution even though the uninstallation went through successfully, if you execute, 
+  'kubectl get pods', you will still see that pod that was created because off your hook.
+- Because the default policy is before hook creation, it doesn't care whether the hook should be deleted once it is successfully run. That is the reason 
+  this pod is still left out. 
+- Although you have done a uninstallation and they were chart and my mysql chart, everything is gone. This pod still lives here. Let us clean it up 
+  'kubectl delete pod pod_name'
+- Let us do an installation again, but this time with a different deletion quality we are seeing as soon as the hook is successfully run, delete that 
+  resource. That is what will happen.
+- You will not see this pod It will be created.
+- Whatever command is specified here will be executed and the part will be gone enter So if you say 'kubectl get pod', you only see two parts, your 
+  application pod from your chart and the mysql pod this time you don't see this pod because it was created and it is gone.
+- So if you want to have it back, you can always go back here. Change this policy or just get rid of this. Get rid of it.
+- Do a quick uninstallation and do a installation again.
+- This time, if we execute, 'kubectl get pods' You see that pod right there, if you want, you can describe the pod 'kubectl describe pod pod_name', you 
+  see all the information right here, if you do a control F if you can copy this to a text editor or simply do a control f search for command.
+- See, that is the command you have provided.
+- All that information is coming from what we have right here. So that is how you can use hooks of different types and also configure the deletion 
+  policies, weight, etc.
+
+***
+
+## 
