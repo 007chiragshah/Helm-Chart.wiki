@@ -1825,13 +1825,9 @@ spec:
 ## Test Your Chart
 - To use this yaml file and run a test, you go to the command line. Use the helm test command before you go ahead and do that, do the uninstall the 
   current installation.
-- The installation is gone now if you try to run it test Helm test first app.
-
-So we need to have a release even before we run a test.
-
-The.
-
-Test is always against the release, we are not going to run it against a chart, it is against it release,
+- The installation is gone now if you try to run it test the Helm test first app.
+- So we need to have a release even before we run a test.
+- The Test is always against the release, we are not going to run it against a chart, it is against it release,
 
 so you have to provide
 
