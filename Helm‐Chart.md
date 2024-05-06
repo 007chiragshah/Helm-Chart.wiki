@@ -1828,34 +1828,17 @@ spec:
 - The installation is gone now if you try to run it test the Helm test first app.
 - So we need to have a release even before we run a test.
 - The Test is always against the release, we are not going to run it against a chart, it is against it release,
-
-so you have to provide
-
-Helm test my first app so we don't have that release if I try to run it, it says Release not found
-
-That's the reason we do.
-
-a helm install my first app.
-
-First chart should be used at this point.
-
-This test manifest this hook will also become a part of the manifest that will be sent over to the Kubernetes.
-
-But the test hook will not be executed because it is binding only to the test phase.
-
-If it was a pre installed post, install etc, then it becomes a part of the installation.
-
-But this test is a part of the test phase that will be executed only when we execute a Helm test
-
-command
-
-So here you can see that the installation is successful.
-
-If I clear it up, execute kubectl get pod
-
-There is no test related pod here because this hook was not enabled
-
-Now if you run Helm Test is the command against which released my first app is the release name, which
+- so you have to provide
+- Helm test my first app so we don't have that release if I try to run it, it says Release not found That's the reason we do a helm install my first app.
+- First chart should be used at this point.
+- This test manifest this hook will also become a part of the manifest that will be sent over to the Kubernetes but the test hook will not be executed 
+  because it is binding only to the test phase.
+- If it was a pre installed post, install etc, then it becomes a part of the installation but this test is a part of the test phase that will be executed 
+  only when we execute a Helm test command
+- So here you can see that the installation is successful.
+- If I clear it up, execute 'kubectl get pod'
+- There is no test related pod here because this hook was not enabled
+- Now if you run Helm Test is the command against which released my first app is the release name, which
 
 we have given our the installation name.
 
