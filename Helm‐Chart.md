@@ -1837,17 +1837,9 @@ spec:
   only when we execute a Helm test command
 - So here you can see that the installation is successful.
 - If I clear it up, execute 'kubectl get pod'
-- There is no test related pod here because this hook was not enabled
-- Now if you run Helm Test is the command against which released my first app is the release name, which
-
-we have given our the installation name.
-
-Now the test hook will be enabled and this logic, what we have defined here will be executed in this
-
-case.
-
-This logic is for the Injinex use case because the chart that we are using by default uses the injinex
-
-image and we are simply trying to connect to that injinex service on a particular port.
-
-But if you are doing a 
+- There is no test related pod here because this hook was not enabled.The first
+- Now if you run Helm Test is the command against which released my first app is the release name, which we have given our the installation name.
+- Now the test hook will be enabled and this logic, what we have defined here will be executed in this case.
+- This logic is for the nginx use case because the chart that we are using by default uses the nginx image and we are simply trying to connect to that 
+  nginx service on a particular port.
+- But if you are doing a 
