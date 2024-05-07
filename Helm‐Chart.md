@@ -1837,9 +1837,33 @@ spec:
   only when we execute a Helm test command
 - So here you can see that the installation is successful.
 - If I clear it up, execute 'kubectl get pod'
+
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: "{{ include "firstchart.fullname" . }}-test-connection"
+  annotations:
+    "helm.sh/hook": test
+spec:
+  containers:
+    - name: wget
+      image: busybox
+      command: ['wget']
+      args: ['{{ include "firstchart.fullname" .}}:{{ .Values.service.port }}']
+  restartPolicy: Never
+```
 - There is no test related pod here because this hook was not enabled.The first
 - Now if you run Helm Test is the command against which released my first app is the release name, which we have given our the installation name.
 - Now the test hook will be enabled and this logic, what we have defined here will be executed in this case.
 - This logic is for the nginx use case because the chart that we are using by default uses the nginx image and we are simply trying to connect to that 
   nginx service on a particular port.
-- But if you are doing a 
+- But if you are doing a database installation or if you are doing a restful web service API installation, you can put the appropriate logic here for 
+  database.
+- You can try to connect to the database, execute some sequel queries.
+- If you want to ensure that the release is successful for restful service, you can hit the restful API database and see that it is successful and so on.
+- Let's run our test, 'Helm test myfirstapp' and our hooks will be run.
+- It will give you all the information, start time, end time and phase meanse successfull or not, here it is successful in our case.
+- Now i you run the 'kubectl get pods' command it will gives you pod list and if you can see there is one test pod which shows completed which was run 
+  because of testconnection.yaml file.
+- 
