@@ -1866,4 +1866,3 @@ spec:
 - It will give you all the information, start time, end time and phase meanse successfull or not, here it is successful in our case.
 - Now i you run the 'kubectl get pods' command it will gives you pod list and if you can see there is one test pod which shows completed which was run 
   because of testconnection.yaml file.
-- 
